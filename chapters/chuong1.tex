@@ -1,0 +1,35 @@
+\chapter{Giới thiệu}
+
+\section{Bối cảnh}
+
+Các hệ thống thông tin không dây hiện đại, đặc biệt là thiết bị di động, đòi hỏi anten có cấu trúc đơn giản, kích thước nhỏ và đồ 
+thị bức xạ ổn định, đồng thời phải làm việc trong một dải tần rất rộng. Các yêu cầu này mâu thuẫn nhau: muốn băng thông rộng thì 
+thường phải tăng kích thước, còn muốn nhỏ gọn thì băng thông lại bị thu hẹp. Vì vậy thiết kế anten băng rộng luôn là bài toán thỏa 
+hiệp giữa kích thước, giá thành và băng thông, nhất là với các hệ thống băng siêu rộng (UWB, Ultra-Wideband).
+
+Trong số các giải pháp hiện có, anten khe in phẳng (printed slot antenna) được quan tâm nhiều nhờ có cấu hình mỏng, băng thông rộng,
+dễ chế tạo trên mạch in. Khi được cấp nguồn bằng đường truyền microstrip, loại anten này gần như không làm tăng khối lượng hay thể tích 
+của thiết bị, nên rất phù hợp cho các ứng dụng di động.
+
+\section{Vấn đề đặt ra}
+
+\looseness=-1 % kéo dòng cuối đơn lẻ về cùng trang
+Anten khe truyền thống thường cộng hưởng ở chiều dài khoảng nửa bước sóng, dẫn đến kích thước lớn. Ngoài ra, nhiều cấu hình khe (khe thẳng,
+khe rộng, khe chữ L, khe bậc thang, khe fractal\ldots) chỉ đạt băng thông giới hạn, chưa đủ cho các ứng dụng UWB. Một số công trình đã cải 
+thiện từng mặt riêng lẻ: có thiết kế đạt băng thông khá rộng nhưng kích thước còn lớn, có thiết kế nhỏ gọn nhưng băng thông không phủ
+hết dải UWB. Do đó, vẫn cần một thiết kế đồng thời đạt hai mục tiêu: \textbf{mở rộng băng thông và thu nhỏ kích thước}.
+
+\section{Anten được khảo sát}
+
+Báo cáo này khảo sát anten khe hở nhỏ gọn được đề xuất bởi Liu và cộng sự. Anten được in trên đế FR4 kích thước $24{,}5 \times 24{,}5 \times 1$~mm$^3$, gồm 
+hai thành phần chính:
+
+\begin{itemize}
+  \item Một miếng patch chữ nhật bất đối xứng, cắt vát hai góc, cấp nguồn bằng đường microstrip 50~$\Omega$ ở mặt trên;
+  \item Một khe hở hình chữ U khoét trên mặt đất ở mặt dưới.
+\end{itemize}
+
+Theo công bố, sự kết hợp này tạo ra nhiều tần số cộng hưởng nằm sát nhau, nối liền thành một băng thông trở kháng khoảng 122\% (từ 2,95 
+đến 12,1~GHz, theo tiêu chí suy hao phản xạ 10~dB), với độ lợi trung bình xấp xỉ 4~dBi và đồ thị bức xạ gần đẳng hướng ở mặt phẳng H.
+
+\section{Mục tiêu và phạm vi của báo cáo}

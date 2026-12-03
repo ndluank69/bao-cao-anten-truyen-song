@@ -1,0 +1,45 @@
+% ==================== TRANG BÌA ====================
+% Vị trí đo theo bìa mẫu (A4): (x, y) tính bằng mm từ góc trên-trái trang.
+\begin{titlepage}
+% Vẽ bằng eso-pic (gốc = góc dưới-trái trang) nên chỉ cần biên dịch 1 lần.
+\newcommand{\at}[3][base]{\node[anchor=#1,inner sep=0pt] at (#2) {#3};}
+\AddToShipoutPictureFG*{\put(0,0){%
+\begin{tikzpicture}[overlay,x=1mm,y=-1mm,shift={(0pt,\paperheight)}]
+  \definecolor{khung}{RGB}{0,0,128}
+  % Khung viền: cách mép giấy 19 mm
+  \coordinate (A) at (19,19);
+  \coordinate (B) at (191,278);
+  \draw[line width=0.6pt] (A) rectangle (B);
+  \draw[khung,line width=4pt] ($(A)+(1.8,1.8)$) rectangle ($(B)+(-1.8,-1.8)$);
+  \draw[line width=0.6pt] ($(A)+(3.4,3.4)$) rectangle ($(B)+(-3.4,-3.4)$);
+  \coordinate (C) at (A -| B);
+  \coordinate (D) at (A |- B);
+  \foreach \p in {A,B,C,D}
+    \draw[line width=0.6pt,fill=white] ($(\p)+(-2,-2)$) rectangle ($(\p)+(2,2)$);
+
+  \fontsize{14}{17}\selectfont
+  \at{105,29.5}{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+  \at{105,39}{\textbf{Trường Điện -- Điện Tử}}
+  \at{105,49}{----- \ding{167} \ding{98} \ding{167} -----}
+  \at[north]{105,54}{\includegraphics[width=30mm]{logo_hust.png}}
+  % Khối tiêu đề: đề bài dài tự xuống dòng trong khung, giảng viên đi theo ngay dưới
+  \at[north]{105,111}{\begin{minipage}{150mm}\centering\linespread{1.25}\selectfont
+    \textbf{BÀI TẬP LỚN MÔN HỌC}\\[3mm]
+    \textbf{ANTEN VÀ TRUYỀN SÓNG}\\[3mm]
+    \textbf{\underline{\textit{Đề bài:}} Thiết kế và tối ưu Anten khe hở nhỏ gọn với khả năng tăng cường băng thông}\\[3mm]
+    Giảng viên: \textbf{Tiến sĩ. Phan Xuân Vũ}
+  \end{minipage}}
+  % Nhóm sinh viên: bảng tự co giãn cột, căn giữa trang
+  \at[north]{105,172}{\renewcommand{\arraystretch}{1.2}%
+    \begin{tabular}{@{}l@{\hspace{10mm}}l@{}}
+      \multicolumn{2}{@{}l}{Nhóm sinh viên thực hiện:} \\[2mm]
+      STT & Họ và tên \\
+      1 & Vũ Bảo Châu \\
+      2 & Hoàng Nguyễn Ngọc Sơn \\
+      3 & Lê Văn Quân \\
+      4 & Nguyễn Đức Luân \\
+    \end{tabular}}
+  \at{105,262}{\textbf{Hà Nội, năm 2025}}
+\end{tikzpicture}}}
+\null
+\end{titlepage}
