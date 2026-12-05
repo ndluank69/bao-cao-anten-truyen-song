@@ -113,7 +113,7 @@ giữa chúng, giảm $Q$ và mở rộng băng thông. Điện dung ghép giữ
 
 \section{Phương pháp mô phỏng của HFSS}
 
-HFSS (High Frequency Structure Simulator) dựa trên \textbf{phương pháp phần tử hữu hạn} (FEM)~[3]. Mô hình 3D được chia thành lưới các tứ 
+HFSS (High Frequency Structure Simulator) dựa trên \textbf{phương pháp phần tử hữu hạn} (FEM)~\cite{jin}. Mô hình 3D được chia thành lưới các tứ 
 diện nhỏ, trường điện từ trong mỗi phần tử được xấp xỉ, từ đó phần mềm giải hệ phương trình Maxwell ở miền tần số. Quy trình tự động tinh chỉnh lưới 
 (adaptive meshing) lặp lại cho đến khi sai khác $\Delta S$ giữa hai lần giải liên tiếp nhỏ hơn ngưỡng đặt trước (hội tụ). Từ nghiệm trường,
 HFSS tính ra các tham số $S$, giản đồ Smith, trường xa (đồ thị bức xạ, độ lợi) và phân bố dòng bề mặt. Một cấu hình mô phỏng đáng tin cậy cần 
