@@ -1,3 +1,120 @@
 \chapter{Cơ sở lý thuyết}
-\section{Mục 1}
-Nội dung \ldots
+
+\section{Anten khe và nguyên lý Babinet}
+
+Anten khe là một khe (phần bị khoét bỏ) trên một mặt phẳng dẫn điện. Khi khe được kích thích, điện trường tập trung ngang qua khe và khe 
+bức xạ ra không gian. Về mặt bức xạ, một khe tương đương với anten lưỡng cực có cùng hình dạng, nhưng vai trò của điện trường và từ trường 
+được đổi cho nhau. Nói cách khác, khe là một "lưỡng cực  từ", nên phân cực của nó vuông góc với chiều dài khe.
+
+Mối liên hệ này được mô tả bởi nguyên lý Babinet cho các cấu trúc bù nhau (complementary). Trở kháng vào của khe $Z_s$ và của lưỡng cực
+bù $Z_d$ thỏa mãn:
+\begin{equation}
+    Z_s \cdot Z_d = \dfrac{\eta^2}{4}
+\end{equation}
+
+với $\eta = 120\pi \approx 377\,\Omega$ là trở kháng sóng của không gian tự do~\cite{balanis}.
+
+\section{Khe kín, khe hở và vấn đề kích thước}
+
+\textbf{Khe kín hai đầu} cộng hưởng khi chiều dài khoảng một nửa bước sóng dẫn $(\dfrac{\lambda_g}{2})$.
+
+\textbf{Khe hở} (một đầu thông ra cạnh của mặt đất) hoạt động giống anten monopole, cộng hưởng khi chiều dài khoảng $\dfrac{\lambda_g}{4}$.
+Vì vậy, với cùng tần số, khe hở nhỏ hơn khe kín xấp xỉ một nửa.
+
+Bước sóng dẫn trên đế điện môi được tính như sau:
+\begin{align}
+    \lambda_0 &= \dfrac{c}{f}\\[6pt]
+    \varepsilon_{\mathrm{eff}} &\approx \dfrac{\varepsilon_r + 1}{2}\\[6pt]
+    \lambda_g &= \dfrac{\lambda_0}{\sqrt{\varepsilon_{\mathrm{eff}}}}
+\end{align}
+
+Với đế FR4 $(\varepsilon_r = 4{,}6)$ thì $\varepsilon_{\mathrm{eff}} \approx 2{,}8$. Tại f = 2,95 GHz (tần số thấp nhất của anten khảo sát), $\lambda_0 \approx 101{,}7\,\mathrm{mm}$, 
+$\lambda_g \approx 61\,\mathrm{mm}$ và $\dfrac{\lambda_g}{4} \approx 15\,\mathrm{mm}$. Con số này cho thấy cạnh tấm mạch 24,5 mm của anten (khoảng $0{,}24\lambda_0$) chỉ cỡ 
+một phần tư bước sóng, nhỏ hơn nhiều so với nửa bước sóng trong không gian tự do ($\lambda_0/2 \approx 51\,\mathrm{mm}$). Đây là ước lượng bậc độ lớn, không phải công thức
+thiết kế chính xác.
+
+\section{Cấp nguồn bằng đường microstrip và patch}
+
+Anten được cấp nguồn bằng đường microstrip trở kháng đặc trưng $50\,\Omega$ nằm ở mặt đối diện với khe. Năng lượng từ đường truyền ghép sang 
+khe và bức xạ. Nếu đầu đường truyền được mở rộng thành một miếng patch, patch đóng vai trò như một bộ bức xạ phẳng dạng monopole, đồng thời 
+tăng diện tích ghép với khe. Nhờ đó xuất hiện thêm các mode cộng hưởng và trở kháng vào thay đổi chậm hơn theo tần số.
+
+\section{Các tiêu chí đánh giá anten}
+
+\subsection{Hệ số phản xạ và suy hao phản xạ}
+
+Khi trở kháng vào $Z_{\mathrm{in}}$ của anten không bằng trở kháng nguồn $Z_0 = 50\,\Omega$, một phần công suất bị phản xạ trở lại. Hệ số phản xạ được xác định bởi:
+\begin{equation}
+    \Gamma = \dfrac{Z_{\mathrm{in}} - Z_0}{Z_{\mathrm{in}} + Z_0}
+\end{equation}
+
+Với anten một cổng, hệ số này chính là tham số tán xạ $S_{11}$. Suy hao phản xạ (return loss) tính theo dB:
+\begin{align}
+    S_{11}\ (\mathrm{dB}) &= 20\log_{10} |\Gamma|\\[6pt]
+    \mathrm{RL}\ (\mathrm{dB}) &= -S_{11}\ (\mathrm{dB})
+\end{align}
+
+\subsection{Tỉ số sóng đứng (VSWR)}
+
+Tỉ số sóng đứng được xác định từ hệ số phản xạ:
+\begin{equation}
+    \mathrm{VSWR} = \dfrac{1 + |\Gamma|}{1 - |\Gamma|}
+\end{equation}
+
+Quan hệ giữa các đại lượng ở các mức thường dùng:
+\input{figures/table_1.tex}
+
+Trong bài báo và trong báo cáo này, anten được coi là làm việc tốt trong dải tần mà \boldmath\textbf{$S_{11} \leq -10$ dB}\unboldmath{} (VSWR $\lesssim$ 2, ít nhất 90\%
+công suất vào anten).
+
+\subsection{Băng thông trở kháng}
+
+Băng thông trở kháng là dải tần số liên tục có $S_{11} \leq -10$~dB, từ tần số thấp $f_L$ đến tần số cao $f_H$. Băng thông tương đối:
+\begin{align}
+    \mathrm{BW}\ (\%) &= \dfrac{f_H - f_L}{f_c} \cdot 100\%\\[6pt]
+    f_c &= \dfrac{f_H + f_L}{2}
+\end{align}
+
+Một hệ thống được xem là UWB theo quy định của FCC khi băng thông tương đối từ 20\% trở lên hoặc băng thông tuyệt đối từ 500~MHz trở lên; dải 3,1--10,6~GHz thường
+được dùng cho UWB thương mại.
+
+\subsection{Giản đồ Smith}
+
+Giản đồ Smith biểu diễn trở kháng vào chuẩn hóa theo $Z_0$ trên mặt phẳng hệ số phản xạ. Tâm giản đồ tương ứng $Z_{\mathrm{in}} = Z_0$ ($\Gamma = 0$, phối hợp hoàn hảo).
+Mỗi cộng hưởng của anten làm quỹ tích trở kháng vẽ thành một vòng trên giản đồ. Điều kiện $S_{11} \leq -10$~dB tương đương với việc quỹ tích
+nằm trong đường tròn $\mathrm{VSWR} \approx 1{,}92$ quanh tâm. Anten băng rộng thường có nhiều vòng như vậy nằm gọn trong đường tròn này.
+
+\subsection{Đồ thị bức xạ, độ lợi và hiệu suất}
+
+\textbf{Đồ thị bức xạ} cho biết cường độ bức xạ theo hướng, thường khảo sát ở hai mặt phẳng chính: mặt phẳng E (chứa véc-tơ điện trường) và
+mặt phẳng H (chứa véc-tơ từ trường).
+
+\textbf{Độ lợi} liên hệ với hướng tính $D$ và hiệu suất bức xạ $\eta_r$ bởi $G = \eta_r D$, thường tính theo dBi (so với nguồn đẳng hướng).
+
+Với anten nhỏ dùng cho thiết bị di động, đồ thị gần đẳng hướng (omnidirectional) trên một mặt phẳng là mong muốn vì thiết bị không cần 
+hướng chính xác.
+
+\section{Cơ chế mở rộng băng thông}
+
+Băng thông của một cộng hưởng đơn tỉ lệ nghịch với hệ số phẩm chất $Q$ ($\mathrm{BW} \propto 1/Q$), nên một cộng hưởng riêng lẻ thường rất 
+hẹp. Anten khảo sát dùng ba ý tưởng bổ trợ nhau để vượt giới hạn này:
+
+\begin{enumerate}
+\item \textbf{Nhiều cộng hưởng sát nhau}. Khe hở tạo cộng hưởng ở tần số thấp, patch tạo cộng hưởng ở dải giữa và cao. Nếu các cộng hưởng được 
+đặt gần nhau và đều phối hợp tốt, các ``hố'' trên đường $S_{11}$ chồng lên nhau tạo thành một băng liên tục.
+
+\item \textbf{Cấp nguồn bất đối xứng}. Cấu trúc bất đối xứng kích thích được nhiều mode hơn so với cấu trúc đối xứng, từ đó sinh thêm cộng
+hưởng trong băng. Cái giá là đồ thị bức xạ ở mặt phẳng E trở nên bất đối xứng.
+
+\item \textbf{Cắt vát (tapering) và giảm ghép với mặt đất}. Đường feed hẹp nối đột ngột với patch rộng gây bước nhảy trở kháng và phản xạ. Cắt vát làm 
+chiều rộng thay đổi từ từ, giúp chuyển tiếp trở kháng mượt hơn. Mặt khác, nới rộng khe để lùi mặt đất ra xa patch làm giảm điện dung ghép 
+giữa chúng, giảm $Q$ và mở rộng băng thông. Điện dung ghép giữa hai bản dẫn gần đúng tỉ lệ nghịch với khoảng cách giữa chúng.
+\end{enumerate}
+
+\section{Phương pháp mô phỏng của HFSS}
+
+HFSS (High Frequency Structure Simulator) dựa trên \textbf{phương pháp phần tử hữu hạn} (FEM)~[3]. Mô hình 3D được chia thành lưới các tứ 
+diện nhỏ, trường điện từ trong mỗi phần tử được xấp xỉ, từ đó phần mềm giải hệ phương trình Maxwell ở miền tần số. Quy trình tự động tinh chỉnh lưới 
+(adaptive meshing) lặp lại cho đến khi sai khác $\Delta S$ giữa hai lần giải liên tiếp nhỏ hơn ngưỡng đặt trước (hội tụ). Từ nghiệm trường,
+HFSS tính ra các tham số $S$, giản đồ Smith, trường xa (đồ thị bức xạ, độ lợi) và phân bố dòng bề mặt. Một cấu hình mô phỏng đáng tin cậy cần 
+ba yếu tố: biên bức xạ đặt đủ xa anten, cổng cấp nguồn đúng trở kháng $50\,\Omega$, và lưới đã hội tụ.
