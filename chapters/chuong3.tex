@@ -1,3 +1,82 @@
-\chapter{Thiết kế và mô phỏng}
-\section{Mục 1}
-Nội dung \ldots
+\chapter{Xây dựng mô hình và thiết lập mô phỏng trong HFSS}
+
+\section{Công cụ mô phỏng}
+
+Anten được mô phỏng bằng phần mềm Ansys Electronics Desktop (HFSS) phiên bản 2025 R2, sử dụng bộ giải \textbf{Driven Modal} trong miền tần 
+số. Phần mềm dựa trên phương pháp phần tử hữu hạn (xem mục~\ref{sec:hfss}), cho phép tính các tham số $S$, trường xa và phân bố dòng bề mặt của cấu trúc
+ba chiều.
+
+\section{Cấu trúc và thông số anten}
+
+Cấu trúc mô phỏng được dựng theo hình dạng ở Hình~1 của bài báo~\cite{liu}. Anten in trên đế điện môi FR4, gồm hai mặt:
+
+\begin{itemize}
+  \item \textbf{Mặt trên:} miếng patch chữ nhật cắt vát hai góc, nối với đường feed microstrip 50~$\Omega$, rộng $W_f$ và dài $L_f$;
+  \item \textbf{Mặt dưới:} mặt đất có khe hở hình chữ U (hai khe dọc rộng $W_1$ và một khe ngang rộng $W_2$).
+\end{itemize}
+
+Các thông số kích thước lấy từ Bảng~I của bài báo~\cite{liu} và được liệt kê trong Bảng~\ref{tab:kich_thuoc_anten}. Phương ngang và đứng trong bảng được tính theo Hình~1 của bài báo, với đường feed hướng lên.
+
+\input{figures/table_2.tex}
+
+Anten I (chỉ có đường feed thẳng và khe chữ U) và Anten II (patch chữ nhật không vát) được dựng bằng cách sửa dần mô hình cuối cùng, dùng 
+để khảo sát quá trình phát triển thiết kế ở Chương~4.
+
+\textbf{Vật liệu:}
+
+\begin{itemize}
+  \item \textbf{Điện môi:} FR4 với $\varepsilon_r = 4{,}6$, $\tan\delta = 0{,}027$, độ dày 1~mm. Vật liệu này được khai báo lại thành vật liệu tự chọn 
+(custom), không dùng giá trị mặc định của thư viện HFSS.
+  \item \textbf{Kim loại:} patch, đường feed và mặt đất được mô hình hóa là các tấm dẫn điện lý tưởng (Perfect E) có bề dày bằng không. Bài báo không
+nêu độ dày lớp đồng; mô hình trong báo cáo bỏ qua tổn hao dẫn của kim loại.
+\end{itemize}
+
+Do bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết, vị trí tương đối của patch, các góc và khe được xác định theo Hình~1 của bài báo, 
+sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ phù hợp với kết quả công bố.
+
+Hình 3.1
+
+Hình 3.2
+
+Toàn bộ kích thước được khai báo dưới dạng \textbf{biến thiết kế} (design variable) trong HFSS để thuận tiện cho việc khảo sát tham số ở Chương~4.
+
+\section{Cổng kích thích (Lumped Port)}
+
+Anten được cấp nguồn bằng \textbf{lumped port} đặt tại đầu đường microstrip ở mép đế:
+
+\begin{itemize}
+  \item Cổng là một hình chữ nhật nằm trong mặt phẳng vuông góc với đường feed, đặt đúng tại đầu của đường truyền. Một cạnh của cổng chạm vào dải 
+feed ở mặt trên, cạnh đối diện chạm mặt đất ở mặt dưới, nên chiều cao cổng bằng độ dày đế $h = 1$~mm. Chiều rộng cổng được chọn bằng hoặc hơi 
+lớn hơn $W_f$.
+  \item Đường tích phân (integration line) đi từ mặt đất lên dải feed để xác định chiều điện trường và điện áp của cổng.
+  \item Trở kháng cổng đặt là $50\,\Omega$ và được chuẩn hóa (renormalize) theo $50\,\Omega$, nên $S_{11}$ thu được là hệ số phản xạ so với nguồn $50\,\Omega$.
+\end{itemize}
+
+Hình 3.3:
+
+\section{Điều kiện biên và miền không gian}
+
+Anten được đặt trong một hộp không khí bao quanh (air box), mặt ngoài gán điều kiện bức xạ (Radiation boundary) để mô phỏng sóng thoát ra 
+không gian tự do mà không bị phản xạ trở lại. Khoảng cách từ anten đến biên được chọn không nhỏ hơn $\dfrac{\lambda_0}{4}$ tại tần số thấp 
+nhất (2,95~GHz), tức khoảng 25,4~mm, theo khuyến nghị thông thường của HFSS để biên không làm nhiễu trường gần của anten.
+
+\section{Thiết lập bộ giải và quét tần}
+
+Các thiết lập lời giải và quét tần số được tóm tắt trong Bảng~\ref{tab:thiet_lap_hfss}.
+
+\input{figures/table_3.tex}
+
+Các giá trị trên là lựa chọn của người thực hiện; mô phỏng được xem là hội tụ khi $\Delta S$ giữa hai lần lặp liên tiếp nhỏ hơn 0,02. Số 
+lần lặp thực tế khi hội tụ: [...], số phần tử lưới: [...], thời gian giải: [...].
+
+\section{Các đại lượng cần trích xuất}
+
+Từ các thiết lập trên, những kết quả sau được trích xuất để trình bày ở Chương~4:
+
+\begin{itemize}
+  \item $S_{11}$ theo tần số (dB) và giản đồ Smith của trở kháng vào;
+  \item Đồ thị bức xạ ở mặt phẳng E và H tại 4, 7, 10~GHz (qua mặt cầu vô cực, Infinite Sphere);
+  \item Độ lợi đỉnh theo tần số;
+  \item Phân bố dòng bề mặt tại các tần số cộng hưởng;
+  \item $S_{11}$ khi quét các biến $W_1$, $W_2$ bằng Optimetrics.
+\end{itemize}
