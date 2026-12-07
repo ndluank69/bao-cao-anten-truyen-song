@@ -2,7 +2,7 @@
 
 \section{Công cụ mô phỏng}
 
-Anten được mô phỏng bằng phần mềm Ansys Electronics Desktop (HFSS) phiên bản 2025 R2, sử dụng bộ giải \textbf{Driven Modal} trong miền tần 
+Anten được mô phỏng bằng phần mềm Ansys Electronics Desktop (HFSS) phiên bản 2021 R2, sử dụng bộ giải \textbf{Driven Modal} trong miền tần 
 số. Phần mềm dựa trên phương pháp phần tử hữu hạn (xem mục~\ref{sec:hfss}), cho phép tính các tham số $S$, trường xa và phân bố dòng bề mặt của cấu trúc
 ba chiều.
 
@@ -32,17 +32,32 @@ nêu độ dày lớp đồng; mô hình trong báo cáo bỏ qua tổn hao dẫ
 \end{itemize}
 
 Do bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết, vị trí tương đối của patch, các góc và khe được xác định theo Hình~1 của bài báo, 
-sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ phù hợp với kết quả công bố.
+sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ phù hợp với kết quả công bố. Mô hình hoàn chỉnh trong HFSS được thể hiện trên Hình~\ref{fig:mo_hinh_hfss}.
 
-Hình 3.1
-
-Hình 3.2
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{anten_mat_tren.png}
+    \caption{Mặt trên: patch vát góc và đường feed}
+    \label{fig:anten_mat_tren}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{anten_mat_duoi.png}
+    \caption{Mặt dưới: mặt đất có khe chữ U}
+    \label{fig:anten_mat_duoi}
+  \end{subfigure}
+  \caption{Mô hình anten đề xuất dựng trong HFSS}
+  \label{fig:mo_hinh_hfss}
+\end{figure}
 
 Toàn bộ kích thước được khai báo dưới dạng \textbf{biến thiết kế} (design variable) trong HFSS để thuận tiện cho việc khảo sát tham số ở Chương~4.
 
 \section{Cổng kích thích (Lumped Port)}
 
-Anten được cấp nguồn bằng \textbf{lumped port} đặt tại đầu đường microstrip ở mép đế:
+Anten được cấp nguồn bằng \textbf{lumped port} đặt tại đầu đường microstrip ở mép đế (Hình~\ref{fig:lumped_port}):
 
 \begin{itemize}
   \item Cổng là một hình chữ nhật nằm trong mặt phẳng vuông góc với đường feed, đặt đúng tại đầu của đường truyền. Một cạnh của cổng chạm vào dải 
@@ -52,13 +67,25 @@ lớn hơn $W_f$.
   \item Trở kháng cổng đặt là $50\,\Omega$ và được chuẩn hóa (renormalize) theo $50\,\Omega$, nên $S_{11}$ thu được là hệ số phản xạ so với nguồn $50\,\Omega$.
 \end{itemize}
 
-Hình 3.3:
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{lumped_port.png}
+  \caption{Vị trí lumped port (màu đỏ) tại đầu đường feed ở mép đế}
+  \label{fig:lumped_port}
+\end{figure}
 
 \section{Điều kiện biên và miền không gian}
 
-Anten được đặt trong một hộp không khí bao quanh (air box), mặt ngoài gán điều kiện bức xạ (Radiation boundary) để mô phỏng sóng thoát ra 
-không gian tự do mà không bị phản xạ trở lại. Khoảng cách từ anten đến biên được chọn không nhỏ hơn $\dfrac{\lambda_0}{4}$ tại tần số thấp 
+Anten được đặt trong một hộp không khí bao quanh (air box, Hình~\ref{fig:mo_hinh_3d}), mặt ngoài gán điều kiện bức xạ (Radiation boundary) để mô phỏng sóng thoát ra 
+không gian tự do mà không bị phản xạ trở lại. Khoảng cách từ anten đến biên được chọn không nhỏ hơn $\lambda_0/4$ tại tần số thấp 
 nhất (2,95~GHz), tức khoảng 25,4~mm, theo khuyến nghị thông thường của HFSS để biên không làm nhiễu trường gần của anten.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{mo_hinh_3d_air_box.png}
+  \caption{Mô hình 3D của anten trong HFSS, đặt trong hộp không khí (air box)}
+  \label{fig:mo_hinh_3d}
+\end{figure}
 
 \section{Thiết lập bộ giải và quét tần}
 
