@@ -3,7 +3,7 @@
 \section{Quá trình phát triển và thiết kế}
 
 Để làm rõ vai trò của từng thành phần cấu trúc, ba anten trung gian và cuối cùng được mô phỏng với cùng điều kiện 
-(cùng đế FR4, cổng, biên và thiết lập bộ giải ở Phần 3):
+(cùng đế FR4, cổng, biên và thiết lập bộ giải ở Chương 3):
 
 \begin{itemize}
     \item \textbf{Anten I:} đường feed microstrip thẳng kết hợp khe hở chữ U.
@@ -22,34 +22,75 @@
 
 Băng thông tương đối tính theo công thức ở mục 2.4.3, $BW = \dfrac{f_H - f_L}{f_c}$.
 
-\textbf{Anten I (đường feed thẳng)}. Với đường feed thẳng, chỉ có khe hở bức xạ. S11 chỉ xuống dưới -10 dB trong mội dải hẹp 
-khoảng 3,28 - 4,46 GHz $(\approx 30\%)$, tạo bởi cộng hưởng $\dfrac{\lambda}{4}$ của khe, với các cực tiểu nông ở khoảng 
-3,3 GHz và 4,1 GHz (cực tiểu sâu nhất chỉ khoảng -12,7 dB). Từ khoảng 5 GHz trở lên S11 chỉ ở mức -3 đến -6 dB, nghĩa là phần
+\textbf{Anten I (đường feed thẳng)}. Với đường feed thẳng, chỉ có khe hở bức xạ. $S_{11}$ chỉ xuống dưới $-10$~dB trong một dải hẹp 
+khoảng 3,28--4,46 GHz $(\approx 30\%)$, tạo bởi cộng hưởng $\dfrac{\lambda}{4}$ của khe, với các cực tiểu nông ở khoảng 
+3,3 GHz và 4,1 GHz (cực tiểu sâu nhất chỉ khoảng $-12{,}7$~dB). Từ khoảng 5 GHz trở lên $S_{11}$ chỉ ở mức $-3$ đến $-6$~dB, nghĩa là phần
 lớn công suất bị phản xạ trở lại. Đường feed hẹp, không có thành phần bức xạ nào khác, nên anten không làm việc được ngoài
 dải này.
 
-\textbf{Anten II (thêm patch chữ nhật)}. Khi thay đường feed bằng patch, băng thông tăng vọt lên khoảng 116\% (3,07 - 11,50 GHz).
+\textbf{Anten II (thêm patch chữ nhật)}. Khi thay đường feed bằng patch, băng thông tăng vọt lên khoảng 116\% (3,07--11,50 GHz).
 Đồ thị xuất hiện bốn cực tiểu rõ rệt ở khoảng 3,2; 5,1; 7,5 và 10,7 GHz. Cực tiểu thấp nhất vẫn do khe, còn các cực tiểu ở dải
-giữa và cao do patch đống góp thêm các mode cộng hưởng. Diện tích patch lớn hơn đường feed cũng làm trở kháng vào ít nhạy với
+giữa và cao do patch đóng góp thêm các mode cộng hưởng. Diện tích patch lớn hơn đường feed cũng làm trở kháng vào ít nhạy với
 tần số hơn, nên các cộng hưởng nối với nhau thành một dải liên tục.
 
 \textbf{Anten đề xuất (cắt vát hai góc)}. Việc cắt vát giữ nguyên cận dưới của băng (3,07 GHz) nhưng nâng cận trên từ 11,50
 lên 12,26 GHz, đưa băng thông lên khoảng 120\%. Cộng hưởng cao nhất dịch từ khoảng 10,7 GHz lên khoảng 11,4 GHz và sâu hơn
-(từ khoảng -20 dB xuống khoảng -25 dB). Đây là hệ quả của chuyển tiếp trở kháng mượt hơn giữa đường feed hẹp và patch rộng,
-giúp giảm phản xạ ở tần số cao (xem mục 2.5). Đổi lại, ở vùng khoảng 5,5 - 7 GHz mức phối hợp kém hơn đôi chút (S11 xấp xỉ -10
-đến -13 dB), và tại khoảng 3,8 GHz S11 chỉ khoảng -10 dB, tức sát ngưỡng.
+(từ khoảng $-20$~dB xuống khoảng $-25$~dB). Đây là hệ quả của chuyển tiếp trở kháng mượt hơn giữa đường feed hẹp và patch rộng,
+giúp giảm phản xạ ở tần số cao (xem mục 2.5). Đổi lại, ở vùng khoảng 5,5--7 GHz mức phối hợp kém hơn đôi chút ($S_{11}$ xấp xỉ $-10$
+đến $-13$~dB), và tại khoảng 3,8 GHz $S_{11}$ chỉ khoảng $-10$~dB, tức sát ngưỡng.
 
 Anten I và anten đề xuất cho kết quả sát với công bố: băng thông Anten I khoảng 30\% so với 28\% của bài báo, và băng thông 
 anten đề xuất khoảng 120\% so với 122\% (cận dưới 3,07 GHz so với 2,95 GHz, cận trên 12,26 GHz so với 12,1 GHz). Riêng Anten II 
-thì kết quả khác bài báo: bài báo cho ba băng rời nhau (khoảng 15\%, 59\% và 12\%) với phối hợp kém ở khoảng 4-5 GHz và 9-10 GHz,
+thì kết quả khác bài báo: bài báo cho ba băng rời nhau (khoảng 15\%, 59\% và 12\%) với phối hợp kém ở khoảng 4--5 GHz và 9--10 GHz,
 còn mô phỏng của chúng tôi cho một băng liên tục khoảng 116\%. Sai khác này có thể do vị trí tương đối giữa patch và khe không
-được nêu chi tiết trong bài báo [1].
+được nêu chi tiết trong bài báo~\cite{liu}.
 
 Quá trình phát triển cho thấy:
 \begin{itemize}
-    \item[(i)] Khe hở một mình chỉ tạo băng hẹp;
-    \item[(ii)] Patch chữ nhật là thành phần chính mở rộng băng thông qua các cộng hưởng bổ sung;
-    \item[(iii)] Cắt vát hai góc tinh chỉnh phối hợp trở kháng, mở rộng cận trên của băng.
+    \item Khe hở một mình chỉ tạo băng hẹp;
+    \item Patch chữ nhật là thành phần chính mở rộng băng thông qua các cộng hưởng bổ sung;
+    \item Cắt vát hai góc tinh chỉnh phối hợp trở kháng, mở rộng cận trên của băng.
 \end{itemize}
 
 Sự kết hợp ba yếu tố đưa băng thông từ khoảng 30\% lên khoảng 120\%, sát với giá trị 122\% của bài báo. 
+
+\section{Kết quả mô phỏng của anten đề xuất}
+
+\subsection{Hệ số phản xạ \texorpdfstring{$S_{11}$}{S11} và băng thông}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{s11_anten_de_xuat.jpeg}
+  \caption{Hệ số phản xạ $|S_{11}|$ của anten đề xuất, băng thông $-10$~dB từ 3,14 đến 12,26~GHz}
+  \label{fig:s11_anten_de_xuat}
+\end{figure}
+
+Theo tiêu chí $S_{11} \leq -10$~dB, anten làm việc liên tục từ \textbf{3,14 GHz đến 12,26 GHz}, rộng 9,12 GHz. Băng thông tương
+đối là khoảng 118\%. Dải này gần như phủ trọn băng UWB của FCC (3,1--10,6 GHz), chỉ hụt khoảng 0,04 GHz ở đầu thấp. Ngoài dải, 
+$S_{11}$ tăng nhanh: tại 2 GHz chỉ khoảng $-0{,}4$~dB (phản xạ gần như hoàn toàn) và tại 13 GHz khoảng $-5{,}6$~dB.
+
+Đồ thị có bốn cực tiểu, kí hiệu A--D theo thứ tự tăng dần tần số:
+
+\input{figures/table_5.tex}
+
+Cộng hưởng A do khe hở tạo ra, các cộng hưởng ở dải giữa (B, C) do patch, đúng như nhận xét của bài báo~\cite{liu}. Nguồn gốc từng 
+cộng hưởng sẽ được kiểm chứng ở mục 4.4 qua dòng bề mặt.
+
+Giữa các cực tiểu, $S_{11}$ có các ``đỉnh'' tại khoảng 3,8; 6,6 và 9,3 GHz, với giá trị lần lượt khoảng $-10{,}0$; $-10{,}4$; $-10{,}3$~dB.
+Các đỉnh này chỉ thấp hơn ngưỡng $-10$~dB một chút, nghĩa là băng thông liên tục nhưng biên dự trữ nhỏ (đặc biệt tại khoảng
+3,8 GHz). Vì vậy, băng thông khá nhạy với sai lệch kích thước và với chất lượng lưới.
+
+Tại $S_{11} = -10$~dB, $|\Gamma| \approx 0{,}316$ và VSWR $= 1{,}92$, nên trong toàn băng anten có VSWR $\leq 2$, và khoảng 90\% công 
+suất trở lên được đưa vào anten (mục 2.4.2).
+
+\subsection{Giản đồ Smith}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{smith_anten_de_xuat.jpeg}
+  \caption{Giản đồ Smith của $S_{11}$ của anten đề xuất trong dải 2--13~GHz}
+  \label{fig:smith_anten_de_xuat}
+\end{figure}
+
+\subsection{So sánh sơ bộ với bài báo}
+
