@@ -34,16 +34,16 @@ giữa và cao do patch đóng góp thêm các mode cộng hưởng. Diện tíc
 tần số hơn, nên các cộng hưởng nối với nhau thành một dải liên tục.
 
 \textbf{Anten đề xuất (cắt vát hai góc)}. Việc cắt vát gần như giữ nguyên cận dưới của băng (từ 3,07 lên 3,14 GHz) nhưng nâng cận 
-trên từ 11,50 lên 12,26 GHz, đưa băng thông lên khoảng 118\%. Cộng hưởng cao nhất dịch từ khoảng 10,7 GHz lên khoảng 11,4 GHz và sâu hơn
+trên từ 11,50 lên 12,26 GHz. Cộng hưởng cao nhất dịch từ khoảng 10,7 GHz lên khoảng 11,4 GHz và sâu hơn
 (từ khoảng $-20$~dB xuống khoảng $-25$~dB). Đây là hệ quả của chuyển tiếp trở kháng mượt hơn giữa đường feed hẹp và patch rộng,
 giúp giảm phản xạ ở tần số cao (xem mục 2.5). Đổi lại, ở vùng khoảng 5,5--7 GHz mức phối hợp kém hơn đôi chút ($S_{11}$ xấp xỉ $-10$
 đến $-13$~dB), và tại khoảng 3,8 GHz $S_{11}$ chỉ khoảng $-10$~dB, tức sát ngưỡng.
 
-Anten I và anten đề xuất cho kết quả sát với công bố: băng thông Anten I khoảng 30\% so với 28\% của bài báo, và băng thông 
-anten đề xuất khoảng 118\% so với 122\% (cận dưới 3,14 GHz so với 2,95 GHz, cận trên 12,26 GHz so với 12,1 GHz). Riêng Anten II 
-thì kết quả khác bài báo: bài báo cho ba băng rời nhau (khoảng 15\%, 59\% và 12\%) với phối hợp kém ở khoảng 4--5 GHz và 9--10 GHz,
-còn mô phỏng của chúng tôi cho một băng liên tục khoảng 116\%. Sai khác này có thể do vị trí tương đối giữa patch và khe không
-được nêu chi tiết trong bài báo~\cite{liu}.
+Anten I và anten đề xuất cho kết quả sát với công bố (Bảng~\ref{tab:bang_thong}): băng thông chỉ chênh vài điểm phần trăm, và
+hình dạng đường $S_{11}$ của anten đề xuất khớp tốt với bài báo (bốn cực tiểu ở vị trí gần nhau, cực tiểu sâu nhất ở khoảng 5 GHz và
+11 GHz). Riêng Anten II thì kết quả khác bài báo: bài báo cho ba băng rời nhau với phối hợp kém ở khoảng 4--5 GHz và 9--10 GHz, còn
+mô phỏng của chúng tôi cho một băng liên tục. Các sai lệch này có thể do những chi tiết chưa được nêu trong bài báo~\cite{liu}: bề
+dày lớp kim loại (mô hình giả thiết bằng 0), vị trí tương đối chính xác của patch, khe và các góc vát, loại cổng và lưới chia.
 
 Quá trình phát triển cho thấy:
 \begin{itemize}
@@ -52,8 +52,6 @@ Quá trình phát triển cho thấy:
     \item Cắt vát hai góc tinh chỉnh phối hợp trở kháng, mở rộng cận trên của băng.
 \end{itemize}
 
-Sự kết hợp ba yếu tố đưa băng thông từ khoảng 30\% lên khoảng 118\%, sát với giá trị 122\% của bài báo. 
-
 \section{Kết quả mô phỏng của anten đề xuất}
 
 \subsection{Hệ số phản xạ \texorpdfstring{$S_{11}$}{S11} và băng thông}
@@ -61,7 +59,7 @@ Sự kết hợp ba yếu tố đưa băng thông từ khoảng 30\% lên khoả
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{s11_anten_de_xuat.jpeg}
-  \caption{Hệ số phản xạ $|S_{11}|$ của anten đề xuất, băng thông $-10$~dB từ 3,14 đến 12,26~GHz}
+  \caption{Hệ số phản xạ $|S_{11}|$ của anten đề xuất}
   \label{fig:s11_anten_de_xuat}
 \end{figure}
 
@@ -80,9 +78,6 @@ Giữa các cực tiểu, $S_{11}$ có các ``đỉnh'' tại khoảng 3,8; 6,6 
 Các đỉnh này chỉ thấp hơn ngưỡng $-10$~dB một chút, nghĩa là băng thông liên tục nhưng biên dự trữ nhỏ (đặc biệt tại khoảng
 3,8 GHz). Vì vậy, băng thông khá nhạy với sai lệch kích thước và với chất lượng lưới.
 
-Tại $S_{11} = -10$~dB, $|\Gamma| \approx 0{,}316$ và VSWR $= 1{,}92$, nên trong toàn băng anten có VSWR $\leq 2$, và khoảng 90\% công 
-suất trở lên được đưa vào anten (mục 2.4.2).
-
 \subsection{Giản đồ Smith}
 
 \begin{figure}[H]
@@ -92,25 +87,131 @@ suất trở lên được đưa vào anten (mục 2.4.2).
   \label{fig:smith_anten_de_xuat}
 \end{figure}
 
-Trên giản đồ Smith, quỹ tích trở kháng có dạng sau khi tần số tăng:
+Trên giản đồ Smith (Hình~\ref{fig:smith_anten_de_xuat}), quỹ tích trở kháng nằm sát vành ngoài ở tần số thấp và đi vào vùng tâm
+từ khoảng 3,1 GHz. Tại đây quỹ tích tạo thành bốn vòng quanh điểm 1,0 ($Z = 50\,\Omega$), tương ứng với bốn cộng hưởng A--D. Các vòng
+nằm gọn trong đường tròn VSWR $= 2$, nên anten phối hợp tốt trên toàn băng làm việc. Dạng quỹ tích này giống với Fig.~6 của bài
+báo~\cite{liu}, nơi quỹ tích cũng gồm bốn vòng quanh tâm.
+
+
+\section{Đặc tính bức xạ và độ lợi}
+
+\subsection{Thiết lập và quy ước}
+
+Đồ thị bức xạ được lấy từ trường xa trên mặt cầu vô cực (Infinite Sphere) tại ba tần số 4, 7 và 10 GHz, trong hai mặt phẳng cắt.
+Để thuận tiện so sánh với bài báo~\cite{liu}, tên mặt phẳng được đặt theo bài báo: mặt phẳng E là mặt phẳng chứa trục feed và
+trục z, mặt phẳng H vuông góc với nó. Do mô hình HFSS đặt đường feed dọc trục y (trục x của bài báo trùng với trục y của mô hình),
+nên \textbf{mặt phẳng E ứng với mặt phẳng yz ($\varphi = 90^\circ$)} và \textbf{mặt phẳng H ứng với mặt phẳng xz ($\varphi = 0^\circ$)}.
+
+% trim: ảnh HFSS không có DPI nên 1 px = 1 bp; cắt bỏ khoảng trắng hai bên đồ thị cực
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{4yz.jpeg}
+    \caption{4 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{7yz.jpeg}
+    \caption{7 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{10yz.jpeg}
+    \caption{10 GHz}
+  \end{subfigure}
+  \caption{Đồ thị bức xạ (độ lợi tổng) của anten đề xuất trong mặt phẳng E (yz)}
+  \label{fig:buc_xa_mat_phang_e}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{4xz.jpeg}
+    \caption{4 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{7xz.jpeg}
+    \caption{7 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,trim={470 4 470 4},clip]{10xz.jpeg}
+    \caption{10 GHz}
+  \end{subfigure}
+  \caption{Đồ thị bức xạ (độ lợi tổng) của anten đề xuất trong mặt phẳng H (xz)}
+  \label{fig:buc_xa_mat_phang_h}
+\end{figure}
+
+\subsection{Nhận xét đồ thị bức xạ}
+
+Độ lợi cực đại trong từng mặt phẳng cắt được tóm tắt trong Bảng~\ref{tab:do_loi_mat_phang}.
+
+\input{figures/table_7.tex}
+
+\textit{Ghi chú: các giá trị trong bảng là cực đại trong hai mặt phẳng cắt $\varphi = 0^\circ$ và $\varphi = 90^\circ$, không phải độ
+lợi đỉnh theo mọi hướng (Hình~\ref{fig:do_loi_dinh}). Vì vậy tại 10 GHz các giá trị này thấp hơn nhiều so với độ lợi đỉnh, do búp
+chính nằm ngoài hai mặt phẳng cắt.}
+
+\textbf{Tại 4 GHz.} Trong mặt phẳng E, đồ thị có dạng \textbf{hình số 8} gần đối xứng với hai búp chính hướng theo $\pm$z và
+điểm lõm sâu dọc theo trục y. Đây là dạng đồ thị của một phần tử bức xạ ngắn, phù hợp với cộng hưởng khe $\lambda/4$ ở dải tần thấp,
+và giống dạng đồ thị mặt phẳng E ở 4 GHz trong bài báo. Trong mặt phẳng H, đồ thị có dạng hình ``quả thận'': bức xạ rộng và khá đồng
+đều ở phía $-$x, yếu hơn rõ rệt ở phía $+$x (thấp hơn đỉnh khoảng 6 dB). Như vậy anten \textbf{gần đẳng hướng ở nửa mặt phẳng H}
+nhưng không hoàn toàn đẳng hướng.
+
+\textbf{Tại 7 GHz.} Trong mặt phẳng H, búp chính rộng và mạnh lên rõ rệt, hướng về phía $-$x, trong khi phía $+$x yếu hơn nhiều.
+Trong mặt phẳng E, búp rộng nghiêng về phía $+$y và đồ thị \textbf{bất đối xứng}.
+
+\textbf{Tại 10 GHz.} Đồ thị trở nên \textbf{nhiều búp} và méo hơn, các búp chính nghiêng lệch khỏi trục z.
+
+\textbf{Giải thích xu hướng.} Anten có kích thước 24,5 mm, tương ứng khoảng $0{,}33\lambda_0$ tại 4 GHz, $0{,}57\lambda_0$ tại 7 GHz
+và $0{,}82\lambda_0$ tại 10 GHz. Khi kích thước điện tăng, trên patch, khe và mặt đất xuất hiện các mode dòng bậc cao, bức xạ chia
+thành nhiều búp, đồ thị biến dạng và hướng bức xạ lệch khỏi các trục chính. Ở tần số thấp, anten nhỏ so với bước sóng nên bức xạ
+giống một phần tử ngắn, đồ thị đơn giản hơn. Tính bất đối xứng của đồ thị còn do chính cấu trúc anten bất đối xứng (khe chữ U lệch,
+mảnh đất tách rời, patch vát và dải đất chữ L chỉ nằm ở một phía theo phương x), phù hợp với nhận xét của bài báo về đồ thị bất đối
+xứng ở mặt phẳng E.
+
+\textbf{So sánh với bài báo.} Dạng đồ thị mặt phẳng E ở 4 GHz và xu hướng bất đối xứng khớp với bài báo~\cite{liu}. Ở mặt phẳng H,
+bài báo mô tả đồ thị gần đẳng hướng, còn kết quả của chúng tôi có chênh lệch khoảng 5--6 dB giữa hai phía; mức chênh này cần được
+đánh giá lại trên thang dB chuẩn hóa như ở bài báo, vì thang tuyến tính làm khác biệt trông lớn hơn.
+% TODO: cập nhật đoạn trên sau khi vẽ lại đồ thị bức xạ theo thang dB.
+
+\subsection{Độ lợi theo tần số}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{peakgain.jpeg}
+  \caption{Độ lợi đỉnh của anten đề xuất theo tần số (2--13 GHz)}
+  \label{fig:do_loi_dinh}
+\end{figure}
+
+Hình~\ref{fig:do_loi_dinh} trình bày độ lợi đỉnh (peak gain, lấy theo mọi hướng) của anten.
 
 \begin{itemize}
-    \item \textbf{Dưới khoảng 3 GHz:} quỹ tích nằm sát vành ngoài giản đồ $|\Gamma| \approx 1$, nghĩa là trở kháng gần như thuần kháng và anten phản xạ gần như hoàn toàn, khớp với $S_{11} \approx 0$~dB ở đầu băng.
-    \item \textbf{Từ khoảng 3,1 GHz:} quỹ tích đi vào vùng tâm và tạo thành nhiều vòng xoắn quanh điểm 1,0 ($Z = 50\,\Omega$), tương ứng với các cộng hưởng A--D. Các vòng cắt trục thực ở phần thực chuẩn hóa khoảng 0,65--1,8, tức là khoảng 32--91~$\Omega$ (ước lượng từ hình).
-    \item \textbf{Cuối băng (12,3--13 GHz):} quỹ tích rời khỏi vùng trung tâm về phía trái, tương ứng với $S_{11}$ tăng lên khoảng $-5{,}6$~dB.
+    \item \textbf{Ngoài băng:} độ lợi giảm nhanh khi tần số xuống dưới 3 GHz, còn khoảng $-2{,}6$~dBi tại 2 GHz. Nguyên nhân có thể
+    là kích thước anten rất nhỏ so với bước sóng (khoảng $0{,}16\lambda_0$ tại 2 GHz) nên hiệu suất bức xạ thấp, cùng với tổn hao
+    của đế FR4.
+    \item \textbf{Trong băng làm việc:} độ lợi nằm trong khoảng \textbf{1,9 đến 5,7 dBi}.
+    \begin{itemize}
+        \item Ở dải thấp (3,3--4,5 GHz) độ lợi khoảng 2,3--2,4 dBi, rồi giảm nhẹ xuống cực tiểu khoảng \textbf{1,9 dBi tại 5,15 GHz}.
+        \item Từ 6 GHz trở lên độ lợi tăng lên khoảng 4,6--4,8 dBi (6--8 GHz), có một chỗ lõm khoảng 3,2 dBi tại 8,7--8,9 GHz.
+        \item Cực đại là \textbf{5,66 dBi tại khoảng 9,7 GHz}, sau đó giảm dần xuống khoảng 4 dBi ở 12 GHz.
+    \end{itemize}
+    \item \textbf{Độ lợi trung bình} trong băng làm việc là khoảng 3,9--4,0 dBi. % TODO: điền giá trị chính xác
 \end{itemize}
 
-Các vòng nằm gọn trong và chạm sát đường tròn VSWR $\approx 2$ ($|\Gamma| \approx 0{,}32$, bán kính khoảng 1/3 bán kính giản 
-đồ), những chỗ quỹ tích tiến sát đường tròn này chính là các ``đỉnh'' $S_{11}$ gần $-10$~dB ở 3,8; 6,6 và 9,3 GHz. Điều này 
-khớp với kết luận ở mục 4.2.1 và với Fig.~6 của bài báo~\cite{liu}, nơi quỹ tích cũng gồm bốn vòng quanh tâm. Việc nhiều vòng nằm gần 
-nhau và không văng ra ngoài vùng VSWR $\approx 2$ chính là cơ chế tạo nên băng thông cực rộng của anten. 
+Độ lợi chưa phẳng: chênh lệch giữa giá trị lớn nhất và nhỏ nhất trong băng khoảng 3,8 dB. Đáng chú ý, cực tiểu độ lợi (5,15 GHz)
+trùng với vùng phối hợp trở kháng tốt nhất (cộng hưởng B, $S_{11} \approx -27$~dB), cho thấy độ lợi không tỉ lệ trực tiếp với mức
+phối hợp mà phụ thuộc vào hình dạng đồ thị bức xạ (hướng tính) tại từng tần số. Xu hướng chung là độ lợi tăng theo tần số, do ở tần
+số cao anten lớn hơn so với bước sóng nên hướng tính tốt hơn, tuy đồ thị cũng nhiều búp hơn.
 
-\subsection{So sánh sơ bộ với bài báo}
-
-\input{figures/table_6.tex}
-
-Kết quả khớp tốt về hình dạng đường $S_{11}$ (bốn cực tiểu ở vị trí gần nhau, cực tiểu sâu nhất ở khoảng 5 GHz và 11 GHz). 
-Về số liệu, cận dưới lệch $+0{,}19$~GHz, cận trên lệch $+0{,}16$~GHz và băng thông chênh khoảng 4 điểm phần trăm. Sai lệch nhỏ này 
-có thể do các khác biệt chưa được nêu trong bài báo~\cite{liu}: bề dày lớp kim loại (mô hình giả thiết bằng 0), vị trí tương đối 
-chính xác của patch và các góc vát, loại cổng và lưới chia. Phần so sánh chi tiết hơn, gồm độ lợi và đồ thị bức xạ, được 
-trình bày ở Chương 5.
+\textbf{So sánh với bài báo.} Bài báo~\cite{liu} công bố độ lợi trung bình 3,96 dBi và cực đại khoảng 5,4 dBi tại 8,3 GHz. Kết quả
+mô phỏng cho trung bình xấp xỉ 4 dBi và cực đại 5,66 dBi, tức mức độ lợi \textbf{tương đương}. Khác biệt là vị trí cực đại (khoảng
+9,7 GHz so với 8,3 GHz) và các điểm cực tiểu cục bộ không trùng nhau (Fig.~10 của bài báo chỉ có khoảng 10 điểm nên các chi tiết
+cục bộ rất thô). Cả hai đều cho độ lợi khoảng 2--5 dBi trong băng, đủ đáp ứng yêu cầu của hệ UWB di động theo nhận xét của tác giả.
