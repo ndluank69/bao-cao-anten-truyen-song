@@ -33,14 +33,14 @@ dải này.
 giữa và cao do patch đóng góp thêm các mode cộng hưởng. Diện tích patch lớn hơn đường feed cũng làm trở kháng vào ít nhạy với
 tần số hơn, nên các cộng hưởng nối với nhau thành một dải liên tục.
 
-\textbf{Anten đề xuất (cắt vát hai góc)}. Việc cắt vát giữ nguyên cận dưới của băng (3,07 GHz) nhưng nâng cận trên từ 11,50
-lên 12,26 GHz, đưa băng thông lên khoảng 120\%. Cộng hưởng cao nhất dịch từ khoảng 10,7 GHz lên khoảng 11,4 GHz và sâu hơn
+\textbf{Anten đề xuất (cắt vát hai góc)}. Việc cắt vát gần như giữ nguyên cận dưới của băng (từ 3,07 lên 3,14 GHz) nhưng nâng cận 
+trên từ 11,50 lên 12,26 GHz, đưa băng thông lên khoảng 118\%. Cộng hưởng cao nhất dịch từ khoảng 10,7 GHz lên khoảng 11,4 GHz và sâu hơn
 (từ khoảng $-20$~dB xuống khoảng $-25$~dB). Đây là hệ quả của chuyển tiếp trở kháng mượt hơn giữa đường feed hẹp và patch rộng,
 giúp giảm phản xạ ở tần số cao (xem mục 2.5). Đổi lại, ở vùng khoảng 5,5--7 GHz mức phối hợp kém hơn đôi chút ($S_{11}$ xấp xỉ $-10$
 đến $-13$~dB), và tại khoảng 3,8 GHz $S_{11}$ chỉ khoảng $-10$~dB, tức sát ngưỡng.
 
 Anten I và anten đề xuất cho kết quả sát với công bố: băng thông Anten I khoảng 30\% so với 28\% của bài báo, và băng thông 
-anten đề xuất khoảng 120\% so với 122\% (cận dưới 3,07 GHz so với 2,95 GHz, cận trên 12,26 GHz so với 12,1 GHz). Riêng Anten II 
+anten đề xuất khoảng 118\% so với 122\% (cận dưới 3,14 GHz so với 2,95 GHz, cận trên 12,26 GHz so với 12,1 GHz). Riêng Anten II 
 thì kết quả khác bài báo: bài báo cho ba băng rời nhau (khoảng 15\%, 59\% và 12\%) với phối hợp kém ở khoảng 4--5 GHz và 9--10 GHz,
 còn mô phỏng của chúng tôi cho một băng liên tục khoảng 116\%. Sai khác này có thể do vị trí tương đối giữa patch và khe không
 được nêu chi tiết trong bài báo~\cite{liu}.
@@ -52,7 +52,7 @@ Quá trình phát triển cho thấy:
     \item Cắt vát hai góc tinh chỉnh phối hợp trở kháng, mở rộng cận trên của băng.
 \end{itemize}
 
-Sự kết hợp ba yếu tố đưa băng thông từ khoảng 30\% lên khoảng 120\%, sát với giá trị 122\% của bài báo. 
+Sự kết hợp ba yếu tố đưa băng thông từ khoảng 30\% lên khoảng 118\%, sát với giá trị 122\% của bài báo. 
 
 \section{Kết quả mô phỏng của anten đề xuất}
 
@@ -92,5 +92,25 @@ suất trở lên được đưa vào anten (mục 2.4.2).
   \label{fig:smith_anten_de_xuat}
 \end{figure}
 
+Trên giản đồ Smith, quỹ tích trở kháng có dạng sau khi tần số tăng:
+
+\begin{itemize}
+    \item \textbf{Dưới khoảng 3 GHz:} quỹ tích nằm sát vành ngoài giản đồ $|\Gamma| \approx 1$, nghĩa là trở kháng gần như thuần kháng và anten phản xạ gần như hoàn toàn, khớp với $S_{11} \approx 0$~dB ở đầu băng.
+    \item \textbf{Từ khoảng 3,1 GHz:} quỹ tích đi vào vùng tâm và tạo thành nhiều vòng xoắn quanh điểm 1,0 ($Z = 50\,\Omega$), tương ứng với các cộng hưởng A--D. Các vòng cắt trục thực ở phần thực chuẩn hóa khoảng 0,65--1,8, tức là khoảng 32--91~$\Omega$ (ước lượng từ hình).
+    \item \textbf{Cuối băng (12,3--13 GHz):} quỹ tích rời khỏi vùng trung tâm về phía trái, tương ứng với $S_{11}$ tăng lên khoảng $-5{,}6$~dB.
+\end{itemize}
+
+Các vòng nằm gọn trong và chạm sát đường tròn VSWR $\approx 2$ ($|\Gamma| \approx 0{,}32$, bán kính khoảng 1/3 bán kính giản 
+đồ), những chỗ quỹ tích tiến sát đường tròn này chính là các ``đỉnh'' $S_{11}$ gần $-10$~dB ở 3,8; 6,6 và 9,3 GHz. Điều này 
+khớp với kết luận ở mục 4.2.1 và với Fig.~6 của bài báo~\cite{liu}, nơi quỹ tích cũng gồm bốn vòng quanh tâm. Việc nhiều vòng nằm gần 
+nhau và không văng ra ngoài vùng VSWR $\approx 2$ chính là cơ chế tạo nên băng thông cực rộng của anten. 
+
 \subsection{So sánh sơ bộ với bài báo}
 
+\input{figures/table_6.tex}
+
+Kết quả khớp tốt về hình dạng đường $S_{11}$ (bốn cực tiểu ở vị trí gần nhau, cực tiểu sâu nhất ở khoảng 5 GHz và 11 GHz). 
+Về số liệu, cận dưới lệch $+0{,}19$~GHz, cận trên lệch $+0{,}16$~GHz và băng thông chênh khoảng 4 điểm phần trăm. Sai lệch nhỏ này 
+có thể do các khác biệt chưa được nêu trong bài báo~\cite{liu}: bề dày lớp kim loại (mô hình giả thiết bằng 0), vị trí tương đối 
+chính xác của patch và các góc vát, loại cổng và lưới chia. Phần so sánh chi tiết hơn, gồm độ lợi và đồ thị bức xạ, được 
+trình bày ở Chương 5.
