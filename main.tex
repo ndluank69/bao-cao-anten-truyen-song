@@ -42,6 +42,12 @@
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 
+% Danh mục hình/bảng: nới cột số để "4.10" không dính vào tên
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{2.8em}}
+\let\l@table\l@figure
+\makeatother
+
 % Chỗ cần nhóm điền số liệu thật từ HFSS trước khi nộp (in màu đỏ để không bỏ sót)
 \newcommand{\canbosung}[1]{\textcolor{red}{\textbf{[#1]}}}
 
