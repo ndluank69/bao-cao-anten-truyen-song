@@ -210,6 +210,7 @@ thang vẽ. Theo phương y, đường tiếp điện chỉ đi vào từ một 
 búp nghiêng về phía $+$y tại 7 GHz.
 
 \subsection{Độ lợi theo tần số}
+\label{sec:do_loi}
 
 \begin{figure}[H]
   \centering
@@ -223,8 +224,8 @@ mất phối hợp} ở cổng. Đại lượng có tính cả tổn hao mất p
 
 \begin{itemize}
     \item \textbf{Ngoài băng:} độ lợi giảm nhanh khi tần số xuống dưới 3 GHz, còn khoảng $-2{,}6$~dBi tại 2 GHz.
-    Nguyên nhân có thể là kích thước anten rất nhỏ so với bước sóng (khoảng $0{,}16\lambda_0$ tại 2 GHz) nên hiệu suất
-    bức xạ thấp, cùng với tổn hao của đế FR4.
+    Nguyên nhân là kích thước anten rất nhỏ so với bước sóng (khoảng $0{,}16\lambda_0$ tại 2 GHz) nên hiệu suất
+    bức xạ thấp, chỉ khoảng 0,37 (mục~\ref{sec:dinh_huong}).
     \item \textbf{Trong băng làm việc:} độ lợi nằm trong khoảng \textbf{1,9 đến 5,7 dBi}.
     \begin{itemize}
         \item Ở dải thấp (3,3--4,5 GHz) độ lợi khoảng 2,3--2,4 dBi, rồi giảm nhẹ xuống cực tiểu khoảng \textbf{1,9 dBi tại 5,15 GHz}.
@@ -238,9 +239,73 @@ mất phối hợp} ở cổng. Đại lượng có tính cả tổn hao mất p
 \end{itemize}
 
 Độ lợi chưa phẳng: chênh lệch giữa giá trị lớn nhất và nhỏ nhất trong băng khoảng 3,8 dB. Vì \textit{PeakGain} không chứa tổn hao mất
-phối hợp, nó không phụ thuộc vào mức phối hợp theo định nghĩa; giá trị thấp tại 5,15 GHz (nơi $S_{11} \approx -27$~dB) phản ánh hệ số
-định hướng và hiệu suất bức xạ tại tần số đó. Xu hướng chung là độ lợi tăng theo tần số, do ở tần số cao anten lớn hơn so với bước
+phối hợp, nó không phụ thuộc vào mức phối hợp theo định nghĩa; giá trị thấp tại 5,15 GHz (nơi $S_{11} \approx -27$~dB) có nguyên nhân
+được làm rõ ở mục~\ref{sec:hieu_suat}. Xu hướng chung là độ lợi tăng theo tần số, do ở tần số cao anten lớn hơn so với bước
 sóng nên hệ số định hướng lớn hơn, tuy đồ thị cũng nhiều búp hơn.
+
+\subsection{Hiệu suất bức xạ}
+\label{sec:hieu_suat}
+
+Hình~\ref{fig:hieu_suat} vẽ đại lượng \textit{TotalEfficiency} của HFSS, tức hiệu suất tổng $e_t = P_{\mathrm{rad}}/P_{\mathrm{inc}}$.
+Đại lượng này tính cả tổn hao mất phối hợp, nên liên hệ với hiệu suất bức xạ $e_r = P_{\mathrm{rad}}/P_{\mathrm{acc}}$ (định nghĩa ở 
+mục~\ref{sec:bx_dl}) theo:
+\begin{equation}
+    e_t = e_r \left(1 - |S_{11}|^2\right)
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{do_thi_hieu_suat.jpeg}
+  \caption{Hiệu suất tổng (\textit{TotalEfficiency}) của anten đề xuất theo tần số; hai đường đứng đánh dấu biên băng 3,14 và 12,26 GHz}
+  \label{fig:hieu_suat}
+\end{figure}
+
+Trong băng 3,14--12,26 GHz, hiệu suất tổng nằm trong khoảng 0,66--0,92, trung bình khoảng 0,83 (số hóa từ Hình~\ref{fig:hieu_suat}, 
+bước 25 MHz), và khoảng 75\% dải có $e_t \geq 0{,}8$. Cực đại khoảng 0,92 nằm quanh 5,1 GHz (cộng hưởng B). Các giá trị thấp nằm tại 
+khoảng 9,3 GHz (0,74) và tại cận trên 12,26 GHz (0,66), đúng các chỗ $S_{11}$ sát ngưỡng $-10$~dB. Ngoài băng, hiệu suất tổng giảm 
+nhanh, chỉ khoảng 0,03 tại 2 GHz và 0,47 tại 13 GHz, chủ yếu do mất phối hợp.
+
+\input{figures/table_15.tex}
+
+Tách theo công thức trên (Bảng~\ref{tab:hieu_suat}), hiệu suất bức xạ giảm dần theo tần số, từ khoảng 0,91--0,92 ở dải thấp xuống 
+khoảng 0,73 ở cận trên. Vì kim loại được coi là dẫn điện lý tưởng, phần tổn hao này hoàn toàn là tổn hao điện môi của FR4; với 
+$\tan\delta = 0{,}027$ không đổi, tổn hao điện môi trên một đơn vị chiều dài tăng tỉ lệ với tần số. Khi tính thêm tổn hao dẫn của 
+đồng, hiệu suất thực tế sẽ thấp hơn.
+
+Kết quả này cũng giải thích độ lợi thấp tại 5,15 GHz (mục~\ref{sec:do_loi}): tại đây hiệu suất bức xạ cao nhất ($\approx 0{,}92$), nên độ lợi
+1,9 dBi là do hệ số định hướng thấp, $D \approx 2{,}2$~dBi (mục~\ref{sec:dinh_huong}), tức bức xạ phân bố khá đều theo các hướng.
+
+\subsection{Hệ số định hướng}
+\label{sec:dinh_huong}
+
+Hình~\ref{fig:dinh_huong} vẽ hệ số định hướng đỉnh (\textit{PeakDirectivity}) theo tần số. Đại lượng này chỉ phụ thuộc hình dạng đồ 
+thị bức xạ, không chứa tổn hao, và liên hệ với độ lợi đỉnh ở mục~\ref{sec:do_loi} qua $G = e_r D$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{do_thi_dinh_huong_dinh.jpeg}
+  \caption{Hệ số định hướng đỉnh (\textit{PeakDirectivity}) của anten đề xuất theo tần số; hai đường đứng đánh dấu biên băng 3,14 và 12,26 GHz}
+  \label{fig:dinh_huong}
+\end{figure}
+
+Trong băng làm việc, hệ số định hướng nằm trong khoảng 2,2--6,5 dBi, trung bình khoảng 4,5 dBi (số hóa từ Hình~\ref{fig:dinh_huong},
+bước 25 MHz):
+
+\begin{itemize}
+    \item \textbf{Dải thấp (3,14--5,2 GHz):} chỉ khoảng 2,2--2,7 dBi, gần mức của lưỡng cực ngắn (1,76 dBi), phù hợp với đồ thị hình
+    số 8 tại 4 GHz. Cực tiểu 2,22 dBi tại 5,15 GHz, trùng cực tiểu độ lợi.
+    \item \textbf{Dải giữa và cao:} tăng nhanh từ khoảng 5,5 GHz lên 5,3--5,4 dBi (6,5--8 GHz), có một cực tiểu cục bộ khoảng 4,0 dBi
+    tại 8,7--8,9 GHz, đạt cực đại 6,45 dBi tại khoảng 9,6 GHz, rồi giữ ở khoảng 5,0--5,6 dBi đến 13 GHz.
+\end{itemize}
+
+Đường hệ số định hướng có dạng gần như trùng với đường độ lợi (Hình~\ref{fig:do_loi_dinh}); hệ số tương quan giữa hai đường trong băng
+là 0,99. Hiệu $G - D = 10\log_{10} e_r$ chỉ khoảng 0,3--1,3 dB trong băng. Như vậy các biến thiên của độ lợi (cực tiểu tại 5,15 GHz,
+chỗ lõm tại 8,7--8,9 GHz, cực đại tại 9,7 GHz) đều do hệ số định hướng, tức do hình dạng đồ thị bức xạ, chứ không do hiệu suất. Kết 
+quả này cũng xác nhận xu hướng nêu ở mục~\ref{sec:do_loi}: khi tần số tăng, anten lớn hơn so với bước sóng nên hệ số định hướng tăng.
+
+Tính hiệu suất bức xạ theo $e_r = 10^{(G - D)/10}$ cho khoảng 0,91 tại 3,14 GHz, 0,92 tại 5,15 GHz, 0,83 tại 9,65 GHz và 0,74 tại 
+12,26 GHz, khớp với Bảng~\ref{tab:hieu_suat} được tính theo cách khác (từ hiệu suất tổng và $S_{11}$). Ngoài băng, tại 2 GHz hệ số 
+định hướng vẫn khoảng 1,7 dBi trong khi độ lợi chỉ $-2{,}6$~dBi, tức hiệu suất bức xạ chỉ khoảng 0,37.
 
 \section{Phân bố dòng điện bề mặt}
 \label{sec:dong_be_mat}
@@ -371,6 +436,10 @@ Các kết quả chính của mô phỏng HFSS được tổng hợp như sau:
     \item \textbf{Bức xạ:} dạng hình số 8 ở mặt phẳng E tại tần số thấp; ở mặt phẳng H bức xạ khá đều ở nửa phía $-$x nhưng chưa vô
     hướng (chênh 5--6 dB giữa hai phía); chuyển sang nhiều búp khi tần số tăng.
     \item \textbf{Độ lợi (\textit{PeakGain}):} trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình khoảng 3,88 dBi.
+    \item \textbf{Hiệu suất:} hiệu suất tổng trong băng 0,66--0,92 (trung bình khoảng 0,83); hiệu suất bức xạ giảm từ khoảng 0,92 ở
+    dải thấp xuống khoảng 0,73 ở cận trên do tổn hao điện môi FR4.
+    \item \textbf{Hệ số định hướng:} trong băng 2,2--6,5 dBi (trung bình khoảng 4,5 dBi), biến thiên gần trùng với độ lợi; các biến
+    thiên của độ lợi do hình dạng đồ thị bức xạ quyết định.
     \item \textbf{Tham số:} $W_1$ ảnh hưởng mạnh nhất đến băng thông, theo cách không đơn điệu; $W_2$ cải thiện phối hợp ở dải cao.
     Giá trị dùng $W_1 = 2{,}75$~mm, $W_2 = 4{,}5$~mm là giá trị của bài báo và nằm ở biên trên vùng quét, nên chưa kết luận được đó
     là giá trị tối ưu.
