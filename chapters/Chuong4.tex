@@ -51,7 +51,7 @@ và mép trái đường tiếp điện cách mép trái đế 11~mm.
 
 \input{figures/table_4.tex}
 
-Băng thông tương đối tính theo công thức ở mục~\ref{sec:bang_thong_tro_khang}, $BW = \dfrac{f_H - f_L}{f_c}$.
+Hình~\ref{fig:s11_qua_trinh_thiet_ke} so sánh $S_{11}$ của ba cấu trúc, và Bảng~\ref{tab:bang_thong} tóm tắt băng thông tương ứng. Băng thông tương đối tính theo công thức ở mục~\ref{sec:bang_thong_tro_khang}, $BW = \dfrac{f_H - f_L}{f_c}$.
 
 \textbf{Anten I (đường tiếp điện thẳng)}. Với đường tiếp điện thẳng, khe hở là phần tử bức xạ chính. $S_{11}$ chỉ xuống dưới $-10$~dB
 trong một dải hẹp khoảng 3,28--4,46 GHz $(\approx 30\%)$, tạo bởi cộng hưởng $\lambda/4$ của khe, với các cực tiểu nông ở khoảng
@@ -91,12 +91,12 @@ Quá trình phát triển cho thấy:
   \label{fig:s11_anten_de_xuat}
 \end{figure}
 
-Theo tiêu chí $S_{11} \leq -10$~dB, anten làm việc liên tục từ \textbf{3,14 GHz đến 12,26 GHz}, rộng 9,12 GHz. Băng thông tương
+Theo Hình~\ref{fig:s11_anten_de_xuat}, với tiêu chí $S_{11} \leq -10$~dB, anten làm việc liên tục từ \textbf{3,14 GHz đến 12,26 GHz}, rộng 9,12 GHz. Băng thông tương
 đối là khoảng 118\%. Dải này gần như phủ trọn băng UWB của FCC (3,1--10,6 GHz), chỉ thiếu 0,04 GHz ở cận dưới. Ngoài dải,
 $S_{11}$ tăng nhanh: tại 2 GHz khoảng $-0{,}4$~dB (phản xạ gần như hoàn toàn) và tại
 13 GHz khoảng $-5{,}6$~dB.
 
-Đồ thị có bốn cực tiểu, kí hiệu A--D theo thứ tự tăng dần tần số:
+Đồ thị có bốn cực tiểu, kí hiệu A--D theo thứ tự tăng dần tần số (Bảng~\ref{tab:cong_huong}):
 
 \input{figures/table_5.tex}
 
@@ -128,7 +128,7 @@ nằm trong đường tròn VSWR $\approx 1{,}92$ (ứng với $S_{11} = -10$~dB
 Để thuận tiện so sánh, tên mặt phẳng được đặt theo bài báo~\cite{liu}: mặt phẳng E là mặt phẳng chứa trục đường tiếp điện và
 trục z, mặt phẳng H vuông góc với nó. Do mô hình HFSS đặt đường tiếp điện dọc trục y (trục x của bài báo trùng với trục y của mô hình),
 nên \textbf{mặt phẳng E ứng với mặt phẳng yz ($\varphi = 90^\circ$)} và \textbf{mặt phẳng H ứng với mặt phẳng xz ($\varphi = 0^\circ$)}.
-Các hình dưới đây vẽ độ lợi tổng theo thang tuyến tính.
+Hình~\ref{fig:buc_xa_mat_phang_e} và Hình~\ref{fig:buc_xa_mat_phang_h} vẽ độ lợi tổng theo thang tuyến tính.
 
 % trim: ảnh HFSS không có DPI nên 1 px = 1 bp; cắt bỏ khoảng trắng hai bên đồ thị cực
 \begin{figure}[H]
@@ -392,6 +392,8 @@ patch, \textbf{mép trái} và góc vát dưới-trái. Dọc đường tiếp �
 khi đường tiếp điện có chiều dài cỡ một phần đáng kể bước sóng dẫn. Điều này cho thấy ở tần số cao, cả patch lẫn đường tiếp điện cùng
 góp phần vào cộng hưởng. Dòng tập trung ở góc vát dưới-trái cũng phù hợp với giả thuyết ở mục~\ref{sec:co_che} rằng góc vát ảnh hưởng
 chủ yếu đến cộng hưởng D.
+
+Bảng~\ref{tab:vung_dong} tóm tắt vùng tập trung dòng tại bốn tần số cộng hưởng.
 
 \input{figures/table_8.tex}
 
