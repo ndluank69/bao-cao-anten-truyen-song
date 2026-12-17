@@ -12,7 +12,9 @@ bù $Z_d$ thỏa mãn:
     Z_s \cdot Z_d = \dfrac{\eta^2}{4}
 \end{equation}
 
-với $\eta = 120\pi \approx 377\,\Omega$ là trở kháng sóng của không gian tự do~\cite{balanis}.
+với $\eta = 120\pi \approx 377\,\Omega$ là trở kháng sóng của không gian tự do~\cite{balanis}. Công thức này chỉ đúng chặt chẽ cho
+tấm dẫn lý tưởng, vô hạn và rất mỏng đặt trong không gian tự do. Với khe trên mặt đất hữu hạn của đế FR4 như anten khảo sát, nó chỉ
+mang tính định tính.
 
 \section{Khe kín, khe hở và vấn đề kích thước}
 
@@ -28,14 +30,14 @@ Bước sóng dẫn trên đế điện môi được tính như sau:
     \lambda_g &= \dfrac{\lambda_0}{\sqrt{\varepsilon_{\mathrm{eff}}}}
 \end{align}
 
-Với đế FR4 $(\varepsilon_r = 4{,}6)$ thì $\varepsilon_{\mathrm{eff}} \approx 2{,}8$. Tại f = 2,95 GHz (tần số thấp nhất của anten khảo sát), $\lambda_0 \approx 101{,}7\,\mathrm{mm}$, 
-$\lambda_g \approx 61\,\mathrm{mm}$ và $\dfrac{\lambda_g}{4} \approx 15\,\mathrm{mm}$. Con số này cho thấy cạnh tấm mạch 24,5 mm của anten (khoảng $0{,}24\lambda_0$) chỉ cỡ 
-một phần tư bước sóng, nhỏ hơn nhiều so với nửa bước sóng trong không gian tự do ($\lambda_0/2 \approx 51\,\mathrm{mm}$). Đây là ước lượng bậc độ lớn, không phải công thức
-thiết kế chính xác.
+Với đế FR4 $(\varepsilon_r = 4{,}6)$ thì $\varepsilon_{\mathrm{eff}} \approx 2{,}8$. Tại $f = 2{,}95$~GHz (tần số thấp nhất của anten khảo sát), 
+$\lambda_0 \approx 101{,}7\,\mathrm{mm}$, $\lambda_g \approx 61\,\mathrm{mm}$, nên khe hở cần dài khoảng $\lambda_g/4 \approx 15\,\mathrm{mm}$, còn khe kín cần 
+khoảng $\lambda_g/2 \approx 30\,\mathrm{mm}$. Khe hở 15~mm đặt vừa trong cạnh tấm mạch 24,5~mm (khoảng $0{,}24\lambda_0$), còn khe kín 30~mm thì không. 
+Đây là ước lượng bậc độ lớn, không phải công thức thiết kế chính xác.
 
-\section{Cấp nguồn bằng đường microstrip và patch}
+\section{Tiếp điện bằng đường vi dải và patch}
 
-Anten được cấp nguồn bằng đường microstrip trở kháng đặc trưng $50\,\Omega$ nằm ở mặt đối diện với khe. Năng lượng từ đường truyền ghép sang 
+Anten được tiếp điện bằng đường vi dải trở kháng đặc trưng $50\,\Omega$ nằm ở mặt đối diện với khe. Năng lượng từ đường truyền ghép sang 
 khe và bức xạ. Nếu đầu đường truyền được mở rộng thành một miếng patch, patch đóng vai trò như một bộ bức xạ phẳng dạng monopole, đồng thời 
 tăng diện tích ghép với khe. Nhờ đó xuất hiện thêm các mode cộng hưởng và trở kháng vào thay đổi chậm hơn theo tần số.
 
@@ -68,6 +70,7 @@ Trong bài báo và trong báo cáo này, anten được coi là làm việc t�
 công suất vào anten).
 
 \subsection{Băng thông trở kháng}
+\label{sec:bang_thong_tro_khang}
 
 Băng thông trở kháng là dải tần số liên tục có $S_{11} \leq -10$~dB, từ tần số thấp $f_L$ đến tần số cao $f_H$. Băng thông tương đối:
 \begin{align}
@@ -75,7 +78,7 @@ Băng thông trở kháng là dải tần số liên tục có $S_{11} \leq -10$
     f_c &= \dfrac{f_H + f_L}{2}
 \end{align}
 
-Một hệ thống được xem là UWB theo quy định của FCC khi băng thông tương đối từ 20\% trở lên hoặc băng thông tuyệt đối từ 500~MHz trở lên; dải 3,1--10,6~GHz thường
+Một hệ thống được xem là UWB theo quy định của FCC~\cite{fcc} khi băng thông tương đối từ 20\% trở lên hoặc băng thông tuyệt đối từ 500~MHz trở lên; dải 3,1--10,6~GHz thường
 được dùng cho UWB thương mại.
 
 \subsection{Giản đồ Smith}
@@ -86,29 +89,36 @@ nằm trong đường tròn $\mathrm{VSWR} \approx 1{,}92$ quanh tâm. Anten bă
 
 \subsection{Đồ thị bức xạ, độ lợi và hiệu suất}
 
-\textbf{Đồ thị bức xạ} cho biết cường độ bức xạ theo hướng, thường khảo sát ở hai mặt phẳng chính: mặt phẳng E (chứa véc-tơ điện trường) và
-mặt phẳng H (chứa véc-tơ từ trường).
+\textbf{Đồ thị bức xạ} cho biết cường độ bức xạ theo hướng, thường khảo sát ở hai mặt phẳng chính: mặt phẳng E (chứa véc-tơ điện trường và
+hướng bức xạ cực đại) và mặt phẳng H (chứa véc-tơ từ trường và hướng bức xạ cực đại).
 
-\textbf{Độ lợi} liên hệ với hướng tính $D$ và hiệu suất bức xạ $\eta_r$ bởi $G = \eta_r D$, thường tính theo dBi (so với nguồn đẳng hướng).
+\textbf{Độ lợi} liên hệ với hệ số định hướng $D$ và hiệu suất bức xạ $\eta_r$ bởi $G = \eta_r D$, thường tính theo dBi (so với nguồn đẳng hướng).
 
-Với anten nhỏ dùng cho thiết bị di động, đồ thị gần đẳng hướng (omnidirectional) trên một mặt phẳng là mong muốn vì thiết bị không cần 
+Với anten nhỏ dùng cho thiết bị di động, đồ thị gần vô hướng (omnidirectional) trên một mặt phẳng là mong muốn vì thiết bị không cần 
 hướng chính xác.
 
 \section{Cơ chế mở rộng băng thông}
+\label{sec:co_che}
 
-Băng thông của một cộng hưởng đơn tỉ lệ nghịch với hệ số phẩm chất $Q$ ($\mathrm{BW} \propto 1/Q$), nên một cộng hưởng riêng lẻ thường rất 
-hẹp. Anten khảo sát dùng ba ý tưởng bổ trợ nhau để vượt giới hạn này:
+Anten nhỏ về điện có hệ số phẩm chất $Q$ lớn (giới hạn Chu~\cite{balanis}), mà băng thông của một cộng hưởng đơn tỉ lệ nghịch với $Q$
+($\mathrm{BW} \propto 1/Q$), nên một cộng hưởng riêng lẻ của anten nhỏ thường hẹp. Anten khảo sát dùng ba ý tưởng bổ trợ nhau để khắc phục 
+hạn chế này:
 
 \begin{enumerate}
 \item \textbf{Nhiều cộng hưởng sát nhau}. Khe hở tạo cộng hưởng ở tần số thấp, patch tạo cộng hưởng ở dải giữa và cao. Nếu các cộng hưởng được 
-đặt gần nhau và đều phối hợp tốt, các ``hố'' trên đường $S_{11}$ chồng lên nhau tạo thành một băng liên tục.
+đặt gần nhau và đều phối hợp tốt, các cực tiểu của đường $S_{11}$ chồng lên nhau tạo thành một băng liên tục.
 
-\item \textbf{Cấp nguồn bất đối xứng}. Cấu trúc bất đối xứng kích thích được nhiều mode hơn so với cấu trúc đối xứng, từ đó sinh thêm cộng
-hưởng trong băng. Cái giá là đồ thị bức xạ ở mặt phẳng E trở nên bất đối xứng.
+\item \textbf{Tiếp điện bất đối xứng}. Cấu trúc bất đối xứng kích thích được nhiều mode hơn so với cấu trúc đối xứng, từ đó sinh thêm cộng
+hưởng trong băng. Đổi lại, đồ thị bức xạ trở nên bất đối xứng.
 
-\item \textbf{Cắt vát (tapering) và giảm ghép với mặt đất}. Đường feed hẹp nối đột ngột với patch rộng gây bước nhảy trở kháng và phản xạ. Cắt vát làm 
-chiều rộng thay đổi từ từ, giúp chuyển tiếp trở kháng mượt hơn. Mặt khác, nới rộng khe để lùi mặt đất ra xa patch làm giảm điện dung ghép 
-giữa chúng, giảm $Q$ và mở rộng băng thông. Điện dung ghép giữa hai bản dẫn gần đúng tỉ lệ nghịch với khoảng cách giữa chúng.
+\item \textbf{Vát góc (bevel) và giảm ghép với mặt đất}. Bài báo~\cite{liu} chỉ nêu rằng hai góc vát cải thiện phối hợp trở kháng, không 
+giải thích cơ chế. Hai góc vát nằm ở góc trên-phải và dưới-trái của patch, còn đường tiếp điện nối vào phần dưới-phải, nên góc vát không 
+làm thay đổi chỗ nối giữa đường tiếp điện và patch. Nhóm đề xuất giả thuyết sau, sẽ đối chiếu với kết quả ở mục~\ref{sec:phat_trien}: 
+(i) cắt góc làm ngắn đường đi của dòng ở các mode bậc cao, đẩy cộng hưởng cao nhất lên tần số cao hơn; (ii) góc vát dưới-trái làm 
+patch lùi xa mép dải đất chữ L, tác dụng tương tự tăng $W_2$. Ý (ii) gắn với ý chung: nới rộng khe làm mép mặt đất lùi ra xa patch (xét 
+theo hình chiếu), giảm phần diện tích patch và mặt đất ghép với nhau, nên giảm điện dung ghép, giảm $Q$ và mở rộng băng thông. Ở đây 
+patch và mặt đất nằm ở hai mặt đế, cách nhau cố định $h = 1$~mm; điện dung giảm do diện tích ghép giảm chứ không do khoảng cách giữa 
+hai bản tăng.
 \end{enumerate}
 
 \section{Phương pháp mô phỏng của HFSS}
@@ -116,6 +126,6 @@ giữa chúng, giảm $Q$ và mở rộng băng thông. Điện dung ghép giữ
 
 HFSS (High Frequency Structure Simulator) dựa trên \textbf{phương pháp phần tử hữu hạn} (FEM)~\cite{jin}. Mô hình 3D được chia thành lưới các tứ 
 diện nhỏ, trường điện từ trong mỗi phần tử được xấp xỉ, từ đó phần mềm giải hệ phương trình Maxwell ở miền tần số. Quy trình tự động tinh chỉnh lưới 
-(adaptive meshing) lặp lại cho đến khi sai khác $\Delta S$ giữa hai lần giải liên tiếp nhỏ hơn ngưỡng đặt trước (hội tụ). Từ nghiệm trường,
+(adaptive meshing)~\cite{hfss} lặp lại cho đến khi sai khác $\Delta S$ giữa hai lần giải liên tiếp nhỏ hơn ngưỡng đặt trước (hội tụ). Từ nghiệm trường,
 HFSS tính ra các tham số $S$, giản đồ Smith, trường xa (đồ thị bức xạ, độ lợi) và phân bố dòng bề mặt. Một cấu hình mô phỏng đáng tin cậy cần 
-ba yếu tố: biên bức xạ đặt đủ xa anten, cổng cấp nguồn đúng trở kháng $50\,\Omega$, và lưới đã hội tụ.
+ba yếu tố: biên bức xạ đặt đủ xa anten, cổng tiếp điện đúng trở kháng $50\,\Omega$, và lưới đã hội tụ.

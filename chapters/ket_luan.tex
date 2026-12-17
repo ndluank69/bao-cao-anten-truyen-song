@@ -1,46 +1,38 @@
 \chapter{Kết luận}
 
-Đề tài đã mô phỏng thành công anten khe hở băng siêu rộng của Liu và cộng sự~\cite{liu} bằng Ansys HFSS 2021 R2, đạt băng thông
-khoảng 118\% so với 122\% của bài báo. Kết quả xác nhận cơ chế mở rộng băng thông mà bài báo đề xuất: kết hợp cộng hưởng của khe hở
-chữ U với các cộng hưởng của patch vát góc.
+Nhóm đã mô phỏng anten khe hở băng siêu rộng của Liu và cộng sự~\cite{liu} bằng Ansys HFSS 2021 R2, đạt băng thông khoảng 118\% so với
+122\% của bài báo. Kết quả ủng hộ cơ chế mở rộng băng thông mà bài báo đề xuất: kết hợp cộng hưởng của khe hở chữ U với các cộng hưởng
+của patch vát góc.
 
 \section{Kết quả đạt được}
 
 \begin{enumerate}
-    \item \textbf{Xây dựng mô hình.} Anten được dựng lại đúng kích thước theo Table I của bài báo: đế FR4 ($\varepsilon_r = 4{,}6$;
-    dày 1 mm) kích thước $24{,}5 \times 24{,}5$~mm, patch chữ nhật bất đối xứng vát hai góc, tiếp điện bằng đường vi dải
-    $50\,\Omega$, mặt đất có khe hở chữ U. Mô hình dùng bộ giải Driven Modal với cổng lumped port và biên bức xạ.
+    \item \textbf{Xây dựng mô hình.} Anten được dựng lại theo Table~I~\cite{liu}: đế FR4 ($\varepsilon_r = 4{,}6$; dày 1 mm) kích thước
+    $24{,}5 \times 24{,}5$~mm, patch chữ nhật bất đối xứng vát hai góc, tiếp điện bằng đường vi dải $50\,\Omega$, mặt đất có khe hở chữ U.
+    Các kích thước không có trong bài báo được suy ra từ hình vẽ và liệt kê ở Bảng~\ref{tab:kich_thuoc_suy_ra}. Mô hình dùng bộ giải
+    \textit{Driven Modal} với cổng \textit{Lumped Port} và biên bức xạ.
     \item \textbf{Băng thông.} Anten đề xuất đạt $S_{11} \leq -10$~dB liên tục từ 3,14 đến 12,26 GHz (khoảng 118\%), gần như phủ
     trọn dải UWB 3,1--10,6 GHz. Hai biên băng lệch so với bài báo lần lượt $+0{,}19$~GHz và $+0{,}16$~GHz.
-    \item \textbf{Cộng hưởng.} Băng thông được tạo bởi bốn cộng hưởng tại khoảng 3,3; 5,2; 8,3 và 11,4 GHz, giống bài báo về số lượng
-    và vị trí tương đối. Trên giản đồ Smith, các cộng hưởng hiện lên thành nhiều vòng quanh tâm, nằm trong đường tròn VSWR $\approx 2$.
+    \item \textbf{Cộng hưởng.} Băng thông được tạo bởi bốn cộng hưởng tại khoảng 3,3; 5,2; 8,3 và 11,4 GHz, cùng số lượng với bài báo và
+    lệch đều lên 2--6\% về tần số. Trên giản đồ Smith, các cộng hưởng hiện lên thành bốn vòng quanh tâm, nằm trong đường tròn
+    VSWR $\approx 1{,}92$.
     \item \textbf{Vai trò các thành phần.} Băng thông tăng từ khoảng 30\% khi chỉ có khe (Anten I) lên khoảng 118\% ở anten đề xuất.
-    Khe tạo cộng hưởng ở dải thấp, patch bổ sung các cộng hưởng ở dải cao, còn việc cắt vát nâng cận trên của băng từ 11,50 lên
+    Khe tạo cộng hưởng ở dải thấp, patch bổ sung các cộng hưởng ở dải cao, còn việc vát góc nâng cận trên của băng từ 11,50 lên
     12,26 GHz.
     \item \textbf{Bức xạ và độ lợi.} Ở tần số thấp, đồ thị bức xạ có dạng hình số 8 trong mặt phẳng E; khi tần số tăng, đồ thị chuyển
-    sang nhiều búp. Độ lợi đỉnh trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình xấp xỉ 4 dBi, tương đương 3,96 dBi của bài báo.
-    % TODO: điền giá trị độ lợi trung bình chính xác (đồng bộ với mục 4.3.3).
-    \item \textbf{Ảnh hưởng của tham số.} $W_1$ (bề rộng khe dọc) quyết định băng thông tổng thể và cận dưới. $W_2$ (bề rộng khe
-    ngang) tinh chỉnh phối hợp ở dải 9--12 GHz. Bộ giá trị $W_1 = 2{,}75$~mm và $W_2 = 4{,}5$~mm cho băng liên tục rộng nhất trong
-    các giá trị đã khảo sát.
+    sang nhiều búp. Độ lợi đỉnh (\textit{PeakGain}) trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình khoảng 3,88 dBi (bài báo:
+    3,96 dBi); so ở cùng tần số, độ lợi lệch bài báo tới khoảng 1,9 dB.
+    \item \textbf{Ảnh hưởng của tham số.} $W_1$ (bề rộng khe dọc) ảnh hưởng mạnh nhất đến băng thông. $W_2$ (bề rộng khe ngang) tinh
+    chỉnh phối hợp ở dải 9--12 GHz. Bộ giá trị $W_1 = 2{,}75$~mm và $W_2 = 4{,}5$~mm của bài báo cho băng liên tục rộng nhất trong các
+    giá trị đã khảo sát, nhưng nằm ở biên trên vùng quét nên chưa khẳng định được là tối ưu.
 \end{enumerate}
 
-Tổng cộng, mô phỏng khớp hoặc gần khớp với bài báo ở 9 trên 12 chỉ tiêu so sánh (Bảng~\ref{tab:so_sanh_tong_hop}).
+\section{Hạn chế và hướng phát triển}
 
-\section{Hạn chế}
+Kết quả chỉ dựa trên mô phỏng, với một số giả thiết đơn giản hóa và kích thước tự suy ra (mục~\ref{sec:han_che}). Ba điểm còn khác
+bài báo là Anten II, kết quả quét $W_1$ và đồ thị mặt phẳng H; vì vậy nhận định của bài báo rằng vát góc giúp nối liền các băng chưa
+được xác nhận trực tiếp. Hướng tiếp theo: kiểm tra cách tham số hóa $W_1$, mô phỏng Anten II theo cách đọc nhãn của Fig.~2~\cite{liu},
+vẽ lại đồ thị bức xạ theo thành phần đồng cực/phân cực chéo, mở rộng vùng quét tham số, và chế tạo, đo anten.
 
-\begin{itemize}
-    \item \textbf{Chưa kiểm chứng thực nghiệm.} Đề tài không chế tạo và đo anten, nên mọi kết luận chỉ dựa trên mô phỏng và chỉ được
-    so với kết quả mô phỏng của bài báo.
-    \item \textbf{Giả thiết đơn giản hóa.} Mô hình coi kim loại là dẫn điện lý tưởng và dày 0, xem thông số FR4 không đổi trên dải
-    2--13 GHz, dùng lumped port thay cho đầu nối SMA, và chia lưới thích nghi tại một tần số 7,5 GHz. Các giả thiết này có thể làm tần
-    số cộng hưởng lệch vài phần trăm và độ lợi cao hơn thực tế.
-    \item \textbf{Kích thước suy ra từ hình vẽ.} Bài báo không nêu đủ một số chi tiết, như vị trí tương đối giữa patch và khe hay cách
-    thay đổi hình học khi $W_1$ đổi, nên các chi tiết này phải suy ra từ hình vẽ.
-    \item \textbf{Ba điểm còn khác bài báo và cần kiểm tra thêm.} Anten II cho một băng liên tục thay vì ba băng rời; băng thông khi
-    $W_1 = 0{,}25$ và 1,5 mm hẹp hơn nhiều so với bài báo; đồ thị mặt phẳng H kém đẳng hướng hơn. Vì vậy, nhận định của bài báo rằng
-    cắt vát giúp nối liền các băng chưa được mô phỏng này xác nhận trực tiếp.
-\end{itemize}
-
-Các hạn chế trên không làm thay đổi kết luận chính: anten khe hở với patch vát góc, kích thước chỉ $24{,}5 \times 24{,}5$~mm, đạt
-được băng thông trên 115\% và phù hợp cho các ứng dụng UWB.
+Nhìn chung, anten khe hở với patch vát góc, kích thước chỉ $24{,}5 \times 24{,}5$~mm, đạt băng thông trên 115\% và gần như đáp ứng yêu cầu về
+băng thông trở kháng của UWB (chỉ thiếu 0,04 GHz ở cận dưới).

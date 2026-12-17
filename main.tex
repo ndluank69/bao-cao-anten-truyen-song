@@ -23,6 +23,8 @@
 \usepackage{indentfirst}
 \usepackage{caption}
 \usepackage{subcaption}
+\captionsetup[table]{position=top} % chuẩn IEEE: tên bảng ở trên, tên hình ở dưới
+\usepackage{longtable}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\parindent}{1cm}
@@ -39,6 +41,9 @@
 \renewcommand{\chaptername}{CHƯƠNG}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
+
+% Chỗ cần nhóm điền số liệu thật từ HFSS trước khi nộp (in màu đỏ để không bỏ sót)
+\newcommand{\canbosung}[1]{\textcolor{red}{\textbf{[#1]}}}
 
 \begin{document}
 
@@ -71,10 +76,18 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-\begin{thebibliography}{9}
-  \bibitem{liu} W. Liu, Y. Yin, W. Xu, and S. Zuo, ``Compact open-slot antenna with bandwidth enhancement,'' \textit{IEEE Antennas Wireless Propag. Lett.}, vol.~10, pp.~850--853, 2011.
-  \bibitem{balanis} C. A. Balanis, \textit{Antenna Theory: Analysis and Design}, 4th ed., Wiley, 2016.
-  \bibitem{jin} J.-M. Jin, \textit{The Finite Element Method in Electromagnetics}, 3rd ed., Hoboken, NJ, USA: Wiley-IEEE Press, 2014.
+\begin{thebibliography}{99}
+  \bibitem{liu} W. Liu, Y. Yin, W. Xu, and S. Zuo, ``Compact open-slot antenna with bandwidth enhancement,'' \textit{IEEE Antennas Wireless Propag. Lett.}, vol.~10, pp.~850--853, 2011, doi: 10.1109/LAWP.2011.2165197.
+  \bibitem{balanis} C. A. Balanis, \textit{Antenna Theory: Analysis and Design}, 4th ed. Hoboken, NJ, USA: Wiley, 2016.
+  \bibitem{jin} J.-M. Jin, \textit{The Finite Element Method in Electromagnetics}, 3rd ed. Hoboken, NJ, USA: Wiley-IEEE Press, 2014.
+  \bibitem{fcc} Federal Communications Commission, ``Revision of Part 15 of the Commission's rules regarding ultra-wideband transmission systems,'' First Report and Order, ET Docket 98-153, FCC 02-48, Washington, DC, USA, 2002.
+  \bibitem{hfss} Ansys Inc., \textit{Ansys HFSS Online Help}, Release 2021 R2. Canonsburg, PA, USA, 2021.
+  \bibitem{djordjevic} A. R. Djordjevic, R. M. Biljić, V. D. Likar-Smiljanić, and T. K. Sarkar, ``Wideband frequency-domain characterization of FR-4 and time-domain causality,'' \textit{IEEE Trans. Electromagn. Compat.}, vol.~43, no.~4, pp.~662--667, Nov. 2001.
+  \bibitem{behdad} N. Behdad and K. Sarabandi, ``A wide-band slot antenna design employing a fictitious short circuit concept,'' \textit{IEEE Trans. Antennas Propag.}, vol.~53, no.~1, pp.~475--482, Jan. 2005.
+  \bibitem{jan} J.-Y. Jan and J.-W. Su, ``Bandwidth enhancement of a printed wide-slot antenna with a rotated slot,'' \textit{IEEE Trans. Antennas Propag.}, vol.~53, no.~6, pp.~2111--2114, Jun. 2005.
+  \bibitem{chen_fractal} W.-L. Chen, G.-M. Wang, and C.-X. Zhang, ``Bandwidth enhancement of a microstrip-line-fed printed wide-slot antenna with a fractal-shaped slot,'' \textit{IEEE Trans. Antennas Propag.}, vol.~57, no.~7, pp.~2176--2179, Jul. 2009.
+  \bibitem{chen_open} W.-S. Chen and K.-Y. Ku, ``Broadband design of the non-symmetric ground $\lambda/4$ open slot antenna with small size,'' \textit{Microw. J.}, vol.~50, pp.~110--121, 2007.
+  \bibitem{verbiest} J. R. Verbiest and G. A. E. Vandenbosch, ``Low-cost small-size tapered slot antenna for lower band UWB applications,'' \textit{Electron. Lett.}, vol.~42, pp.~670--671, 2006.
 \end{thebibliography}
 
 \end{document}

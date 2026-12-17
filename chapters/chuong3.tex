@@ -2,44 +2,59 @@
 
 \section{Công cụ mô phỏng}
 
-Anten được mô phỏng bằng phần mềm Ansys Electronics Desktop (HFSS) phiên bản 2021 R2, sử dụng bộ giải \textbf{Driven Modal} trong miền tần 
+Anten được mô phỏng bằng phần mềm Ansys Electronics Desktop (HFSS) phiên bản 2021 R2, sử dụng bộ giải \textit{Driven Modal} trong miền tần 
 số. Phần mềm dựa trên phương pháp phần tử hữu hạn (xem mục~\ref{sec:hfss}), cho phép tính các tham số $S$, trường xa và phân bố dòng bề mặt của cấu trúc
 ba chiều.
 
 \section{Cấu trúc và thông số anten}
+\label{sec:cau_truc}
 
-Cấu trúc mô phỏng được dựng theo hình dạng ở Hình~1 của bài báo~\cite{liu}. Anten in trên đế điện môi FR4, gồm hai mặt:
+Cấu trúc mô phỏng được dựng theo hình dạng ở Fig.~1~\cite{liu}. Anten in trên đế điện môi FR4, gồm hai mặt:
 
 \begin{itemize}
-  \item \textbf{Mặt trên:} miếng patch chữ nhật cắt vát hai góc, nối với đường feed microstrip 50~$\Omega$, rộng $W_f$ và dài $L_f$;
+  \item \textbf{Mặt trên:} miếng patch chữ nhật vát hai góc, nối với đường tiếp điện vi dải 50~$\Omega$, rộng $W_f$ và dài $L_f$;
   \item \textbf{Mặt dưới:} mặt đất có khe hở hình chữ U (hai khe dọc rộng $W_1$ và một khe ngang rộng $W_2$).
 \end{itemize}
 
-Các thông số kích thước lấy từ Bảng~I của bài báo~\cite{liu} và được liệt kê trong Bảng~\ref{tab:kich_thuoc_anten}. Phương ngang và đứng trong bảng được tính theo Hình~1 của bài báo, với đường feed hướng lên.
+Các thông số kích thước lấy từ Table~I~\cite{liu} và được liệt kê trong Bảng~\ref{tab:kich_thuoc_anten}. Phương ngang và đứng trong bảng được tính theo Fig.~1~\cite{liu}, với đường tiếp điện hướng lên.
 
 \input{figures/table_2.tex}
 
-Anten I (chỉ có đường feed thẳng và khe chữ U) và Anten II (patch chữ nhật không vát) được dựng bằng cách sửa dần mô hình cuối cùng, dùng 
+Anten I (chỉ có đường tiếp điện thẳng và khe chữ U) và Anten II (patch chữ nhật không vát) được dựng bằng cách sửa dần mô hình cuối cùng, dùng 
 để khảo sát quá trình phát triển thiết kế ở Chương~4.
+
+\textbf{Cách đọc nhãn $L_1$, $W_3$.} Bài báo ghi nhãn không nhất quán: Fig.~1~\cite{liu} đặt $L_1$ theo phương ngang và $W_3$ theo phương
+đứng, còn Fig.~2~\cite{liu} (Anten II) thì ngược lại. Nhóm dùng cách đọc theo Fig.~1. Khi đó $L_1 + L_2 = 7 + 2 = 9$~mm và
+$W_3 + W_4 = 7{,}2 + 0{,}8 = 8$~mm, tức anten đề xuất chính là patch $9 \times 8$~mm (ngang $\times$ đứng) của Anten II bị cắt hai góc. 
+Theo cách đọc của Fig.~2, patch Anten II là $8 \times 9$~mm; cách đọc này chưa được mô phỏng (xem Chương~5).
 
 \textbf{Vật liệu:}
 
 \begin{itemize}
   \item \textbf{Điện môi:} FR4 với $\varepsilon_r = 4{,}6$, $\tan\delta = 0{,}027$, độ dày 1~mm. Vật liệu này được khai báo lại thành vật liệu tự chọn 
 (custom), không dùng giá trị mặc định của thư viện HFSS.
-  \item \textbf{Kim loại:} patch, đường feed và mặt đất được mô hình hóa là các tấm dẫn điện lý tưởng (Perfect E) có bề dày bằng không. Bài báo không
+  \item \textbf{Kim loại:} patch, đường tiếp điện và mặt đất được mô hình hóa là các tấm dẫn điện lý tưởng (\textit{Perfect E}) có bề dày bằng không. Bài báo không
 nêu độ dày lớp đồng; mô hình trong báo cáo bỏ qua tổn hao dẫn của kim loại.
 \end{itemize}
 
-Do bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết, vị trí tương đối của patch, các góc và khe được xác định theo Hình~1 của bài báo, 
-sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ phù hợp với kết quả công bố. Mô hình hoàn chỉnh trong HFSS được thể hiện trên Hình~\ref{fig:mo_hinh_hfss}.
+Bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết. Các kích thước không có trong Table~I được nhóm ước lượng theo tỉ lệ 
+trên Fig.~1~\cite{liu}, sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ của anten đề xuất phù hợp với kết quả công bố. Bảng~\ref{tab:kich_thuoc_suy_ra} 
+liệt kê các kích thước này cùng giá trị cuối cùng đã dùng.
+
+\input{figures/table_6.tex}
+
+Vì các kích thước trong Bảng~\ref{tab:kich_thuoc_suy_ra} được chỉnh theo $S_{11}$ của anten đề xuất, sự phù hợp của chính đường $S_{11}$ 
+này với bài báo \textbf{không phải là kiểm chứng độc lập} cho mô hình. Chỉ những kết quả không dùng để hiệu chỉnh mới có giá trị kiểm 
+chứng: $S_{11}$ của Anten I và Anten II, độ lợi, đồ thị bức xạ và xu hướng khi quét $W_1$, $W_2$ (Chương~5).
+
+Mô hình hoàn chỉnh trong HFSS được thể hiện trên Hình~\ref{fig:mo_hinh_hfss}.
 
 \begin{figure}[H]
   \centering
   \begin{subfigure}{0.49\textwidth}
     \centering
     \includegraphics[width=\linewidth]{anten_mat_tren.png}
-    \caption{Mặt trên: patch vát góc và đường feed}
+    \caption{Mặt trên: patch vát góc và đường tiếp điện}
     \label{fig:anten_mat_tren}
   \end{subfigure}
   \hfill
@@ -53,32 +68,38 @@ sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ phù hợp với kết qu�
   \label{fig:mo_hinh_hfss}
 \end{figure}
 
-Toàn bộ kích thước được khai báo dưới dạng \textbf{biến thiết kế} (design variable) trong HFSS để thuận tiện cho việc khảo sát tham số ở Chương~4.
+Toàn bộ kích thước được khai báo dưới dạng \textbf{biến thiết kế} (design variable) trong HFSS để thuận tiện cho việc khảo sát tham số bằng \textit{Optimetrics} ở Chương~4.
 
-\section{Cổng kích thích (Lumped Port)}
+\section{Cổng kích thích (\textit{Lumped Port})}
 
-Anten được cấp nguồn bằng \textbf{lumped port} đặt tại đầu đường microstrip ở mép đế (Hình~\ref{fig:lumped_port}):
+Anten được tiếp điện bằng \textit{Lumped Port} tại đầu đường vi dải ở mép đế (Hình~\ref{fig:lumped_port}):
 
 \begin{itemize}
-  \item Cổng là một hình chữ nhật nằm trong mặt phẳng vuông góc với đường feed, đặt đúng tại đầu của đường truyền. Một cạnh của cổng chạm vào dải 
-feed ở mặt trên, cạnh đối diện chạm mặt đất ở mặt dưới, nên chiều cao cổng bằng độ dày đế $h = 1$~mm. Chiều rộng cổng được chọn bằng hoặc hơi 
-lớn hơn $W_f$.
-  \item Đường tích phân (integration line) đi từ mặt đất lên dải feed để xác định chiều điện trường và điện áp của cổng.
+  \item Cổng là một hình chữ nhật nằm trong mặt phẳng vuông góc với đường tiếp điện, đặt đúng tại đầu của đường truyền. Một cạnh của cổng chạm vào 
+đường tiếp điện ở mặt trên, cạnh đối diện chạm mặt đất ở mặt dưới, nên chiều cao cổng bằng độ dày đế $h = 1$~mm. Chiều rộng cổng là 
+$W_f$.
+  \item Đường tích phân (integration line) đi từ mặt đất lên đường tiếp điện để xác định chiều điện trường và điện áp của cổng.
   \item Trở kháng cổng đặt là $50\,\Omega$ và được chuẩn hóa (renormalize) theo $50\,\Omega$, nên $S_{11}$ thu được là hệ số phản xạ so với nguồn $50\,\Omega$.
 \end{itemize}
+
+Để kiểm tra, trở kháng đặc trưng của đường vi dải rộng $W_f = 2$~mm trên đế FR4 dày 1~mm, $\varepsilon_r = 4{,}6$ tính theo công thức
+Hammerstad cho $Z_0 \approx 48\,\Omega$ ($\varepsilon_{\mathrm{eff}} \approx 3{,}48$), đủ gần $50\,\Omega$.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{lumped_port.png}
-  \caption{Vị trí lumped port (màu đỏ) tại đầu đường feed ở mép đế}
+  \caption{Vị trí \textit{Lumped Port} (màu đỏ) tại đầu đường tiếp điện ở mép đế}
   \label{fig:lumped_port}
 \end{figure}
 
 \section{Điều kiện biên và miền không gian}
+\label{sec:bien}
 
-Anten được đặt trong một hộp không khí bao quanh (air box, Hình~\ref{fig:mo_hinh_3d}), mặt ngoài gán điều kiện bức xạ (Radiation boundary) để mô phỏng sóng thoát ra 
-không gian tự do mà không bị phản xạ trở lại. Khoảng cách từ anten đến biên được chọn không nhỏ hơn $\lambda_0/4$ tại tần số thấp 
-nhất (2,95~GHz), tức khoảng 25,4~mm, theo khuyến nghị thông thường của HFSS để biên không làm nhiễu trường gần của anten.
+Anten được đặt trong một hộp không khí bao quanh (air box, Hình~\ref{fig:mo_hinh_3d}), mặt ngoài gán điều kiện bức xạ (\textit{Radiation}) để mô phỏng sóng thoát ra 
+không gian tự do mà không bị phản xạ trở lại. Theo khuyến nghị của HFSS~\cite{hfss}, khoảng cách từ anten đến biên bức xạ không nên nhỏ hơn $\lambda_0/4$ tại tần số thấp nhất
+cần mô phỏng, để biên không làm nhiễu trường gần của anten. Dải quét bắt đầu từ 2~GHz, nơi $\lambda_0 = 150$~mm, nên khoảng cách từ anten đến biên được 
+chọn đúng bằng $\lambda_0/4 = 37{,}5$~mm. Ở các tần số cao hơn trong dải quét 2--13~GHz, $\lambda_0/4$ nhỏ hơn 37,5~mm, nên điều kiện 
+trên được thỏa ở mọi tần số; tại 2~GHz khoảng cách vừa bằng giới hạn khuyến nghị.
 
 \begin{figure}[H]
   \centering
@@ -93,8 +114,8 @@ Các thiết lập lời giải và quét tần số được tóm tắt trong B
 
 \input{figures/table_3.tex}
 
-Các giá trị trên là lựa chọn của người thực hiện; mô phỏng được xem là hội tụ khi $\Delta S$ giữa hai lần lặp liên tiếp nhỏ hơn 0,02. Số 
-lần lặp thực tế khi hội tụ: [...], số phần tử lưới: [...], thời gian giải: [...].
+Các giá trị trên do nhóm lựa chọn; mô phỏng được xem là hội tụ khi $\Delta S$ giữa hai lần lặp liên tiếp nhỏ hơn 0,02. Số 
+lần lặp thực tế khi hội tụ: \canbosung{...}, số phần tử lưới: \canbosung{...}, thời gian giải: \canbosung{...}.
 
 \section{Các đại lượng cần trích xuất}
 
@@ -103,7 +124,7 @@ Từ các thiết lập trên, những kết quả sau được trích xuất đ
 \begin{itemize}
   \item $S_{11}$ theo tần số (dB) và giản đồ Smith của trở kháng vào;
   \item Đồ thị bức xạ ở mặt phẳng E và H tại 4, 7, 10~GHz (qua mặt cầu vô cực, Infinite Sphere);
-  \item Độ lợi đỉnh theo tần số;
+  \item Độ lợi đỉnh (\textit{PeakGain}) theo tần số;
   \item Phân bố dòng bề mặt tại các tần số cộng hưởng;
-  \item $S_{11}$ khi quét các biến $W_1$, $W_2$ bằng Optimetrics.
+  \item $S_{11}$ khi quét các biến $W_1$, $W_2$ bằng \textit{Optimetrics}.
 \end{itemize}
