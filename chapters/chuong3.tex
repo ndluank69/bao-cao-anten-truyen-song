@@ -37,15 +37,8 @@ Theo cách đọc của Fig.~2, patch Anten II là $8 \times 9$~mm; cách đọc
 nêu độ dày lớp đồng; mô hình trong báo cáo bỏ qua tổn hao dẫn của kim loại.
 \end{itemize}
 
-Bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết. Các kích thước không có trong Table~I được nhóm ước lượng theo tỉ lệ 
-trên Fig.~1~\cite{liu}, sau đó hiệu chỉnh nhỏ cho đến khi $S_{11}$ của anten đề xuất phù hợp với kết quả công bố. Bảng~\ref{tab:kich_thuoc_suy_ra} 
-liệt kê các kích thước này cùng giá trị cuối cùng đã dùng.
-
-\input{figures/table_6.tex}
-
-Vì các kích thước trong Bảng~\ref{tab:kich_thuoc_suy_ra} được chỉnh theo $S_{11}$ của anten đề xuất, sự phù hợp của chính đường $S_{11}$ 
-này với bài báo \textbf{không phải là kiểm chứng độc lập} cho mô hình. Chỉ những kết quả không dùng để hiệu chỉnh mới có giá trị kiểm 
-chứng: $S_{11}$ của Anten I và Anten II, độ lợi, đồ thị bức xạ và xu hướng khi quét $W_1$, $W_2$ (Chương~5).
+Bài báo~\cite{liu} không cho tọa độ cụ thể của từng chi tiết. Các vị trí không có trong Table~I được nhóm tham số hóa bằng 
+các biến $X_0$--$X_3$ và hiệu chỉnh theo $S_{11}$ của anten đề xuất; quá trình này được trình bày ở mục~\ref{sec:toi_uu}.
 
 Mô hình hoàn chỉnh trong HFSS được thể hiện trên Hình~\ref{fig:mo_hinh_hfss}.
 
@@ -114,8 +107,8 @@ Các thiết lập lời giải và quét tần số được tóm tắt trong B
 
 \input{figures/table_3.tex}
 
-Các giá trị trên do nhóm lựa chọn; mô phỏng được xem là hội tụ khi $\Delta S$ giữa hai lần lặp liên tiếp nhỏ hơn 0,02. Số 
-lần lặp thực tế khi hội tụ: \canbosung{...}, số phần tử lưới: \canbosung{...}, thời gian giải: \canbosung{...}.
+Các giá trị trên do nhóm lựa chọn; mô phỏng được xem là hội tụ khi $\Delta S$ giữa hai lần lặp liên tiếp nhỏ hơn 0,02. Mô phỏng 
+hội tụ sau 11 lần lặp, với lưới gồm 26\,954 phần tử tứ diện; thời gian giải là 6 phút 29 giây.
 
 \section{Các đại lượng cần trích xuất}
 

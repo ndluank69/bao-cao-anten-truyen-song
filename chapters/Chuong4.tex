@@ -2,6 +2,34 @@
 
 Chương này trình bày và giải thích kết quả mô phỏng của nhóm. Toàn bộ phần đối chiếu với bài báo~\cite{liu} được để ở Chương~5.
 
+\section{Quá trình tối ưu vị trí các chi tiết}
+\label{sec:toi_uu}
+
+Table~I~\cite{liu} chỉ cho kích thước của từng chi tiết, không cho vị trí tương đối giữa chúng. Nhóm mô tả các vị trí này bằng
+bốn biến hiệu chỉnh (Hình~\ref{fig:toi_uu}):
+
+\begin{itemize}
+  \item $X_0$: vị trí đặt patch ban đầu, ước lượng theo Fig.~1~\cite{liu};
+  \item $X_1$: độ dịch thêm của patch trong quá trình hiệu chỉnh;
+  \item $X_2$: độ dịch bề rộng của hai khe dọc chữ U, xác định bề rộng mảnh đất tách rời $W_1 + L_1 + L_2 + X_2$;
+  \item $X_3$: độ dịch đường tiếp điện khỏi tâm đế; mép trái đường tiếp điện cách mép trái đế $W/2 - W_f/2 - X_3$.
+\end{itemize}
+
+Khi đó mép trái patch cách trục đường tiếp điện $X_0 + X_1 - X_3$, và mép phải patch vượt mép phải đường tiếp điện
+$L_1 + L_2 - X_0 - X_1 + X_3 - W_f/2$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig1_optimize.png}
+  \caption{Tham số hóa vị trí các chi tiết của anten đề xuất (nền: Fig.~1~\cite{liu}; phần màu đỏ do nhóm bổ sung)}
+  \label{fig:toi_uu}
+\end{figure}
+
+Các biến được thay đổi lần lượt, giữ nguyên toàn bộ kích thước của Table~I, cho đến khi $S_{11}$ của anten đề xuất gần với
+Fig.~5~\cite{liu}. Giá trị cuối: $X_0 = 6{,}7$~mm, $X_1 = 0{,}3$~mm, $X_2 = 1{,}1$~mm, $X_3 = 0{,}25$~mm. Với các giá trị này, mép trái 
+patch cách trục đường tiếp điện 6,75~mm, mép phải patch vượt mép phải đường tiếp điện 1,25~mm, mảnh đất tách rời rộng 12,85~mm 
+và mép trái đường tiếp điện cách mép trái đế 11~mm.
+
 \section{Quá trình phát triển thiết kế}
 \label{sec:phat_trien}
 
@@ -326,8 +354,8 @@ băng vẫn đứt đoạn.
 
 Ảnh hưởng của $W_1$ lên cận dưới \textbf{không đơn điệu}: cộng hưởng ở tần số thấp có mặt ở $W_1 = 0{,}25$~mm (khoảng 2,2 GHz, rất hẹp)
 và ở $W_1 = 2{,}75$~mm (khoảng 3,3 GHz, cộng hưởng A), nhưng mất ở $W_1 = 1{,}5$~mm. Hành vi này khó giải thích chỉ bằng việc khe
-dọc rộng ra; nó gợi ý rằng khi $W_1$ đổi, một phần hình học khác (mảnh đất tách rời hoặc dải đất chữ L) cũng đổi theo trong mô
-hình. Vấn đề tham số hóa này được thảo luận ở Chương~5.
+dọc rộng ra. Cần lưu ý rằng trong mô hình, bề rộng mảnh đất tách rời $W_1 + L_1 + L_2 + X_2$ cũng đổi theo $W_1$ (mục~\ref{sec:toi_uu}),
+nên phép quét này thay đổi đồng thời hai kích thước. Vấn đề này được thảo luận ở Chương~5.
 
 \section{Tóm tắt chương}
 
