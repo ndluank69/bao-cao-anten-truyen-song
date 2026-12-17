@@ -1,0 +1,69 @@
+\chapter{So sánh kết quả với bài báo}
+
+Mô phỏng HFSS tái hiện được 9 trên 12 chỉ tiêu của bài báo~\cite{liu} ở mức khớp hoặc gần khớp, gồm băng thông ($\approx 118\%$ so
+với 122\%), số cộng hưởng và độ lợi trung bình ($\approx 4$ dBi so với 3,96 dBi). Ba chỉ tiêu còn khác là $S_{11}$ của Anten II, đồ
+thị mặt phẳng H và độ lớn băng thông khi quét $W_1$. Chương này so sánh với kết quả \textbf{mô phỏng} của bài báo, vì đề tài không
+chế tạo và đo anten.
+
+\section{Bảng so sánh tổng hợp}
+
+\input{figures/table_11.tex}
+
+Với anten đề xuất, sai lệch cụ thể như sau: cận dưới $+0{,}19$~GHz ($+6{,}4\%$), cận trên $+0{,}16$~GHz ($+1{,}3\%$), tần số trung
+tâm 7,70 GHz so với 7,53 GHz ($+2{,}3\%$), băng thông tương đối thấp hơn khoảng 4 điểm phần trăm.
+
+\section{Những điểm khớp với bài báo}
+
+Cơ chế mở rộng băng thông mà bài báo~\cite{liu} đề xuất được mô phỏng xác nhận: khe hở tạo cộng hưởng thấp, patch bổ sung các cộng
+hưởng cao, cắt vát tinh chỉnh phối hợp ở dải cao.
+
+\begin{itemize}
+    \item \textbf{Băng thông anten đề xuất.} Cả hai đều cho một băng liên tục rộng hơn 115\%, phủ gần trọn dải UWB 3,1--10,6 GHz.
+    Cận trên lệch 0,16 GHz (1,3\%), nằm trong mức sai lệch thông thường giữa hai mô hình HFSS dựng độc lập.
+    \item \textbf{Bốn cộng hưởng và giản đồ Smith.} Số cộng hưởng, vị trí tương đối (cực tiểu sâu nhất ở khoảng 5 GHz và 11 GHz) và
+    dạng quỹ tích nhiều vòng quanh tâm đều giống Fig.~5 và Fig.~6 của bài báo.
+    \item \textbf{Anten I.} Băng thông khoảng 30\% so với 28\%, cùng nằm quanh 3,3--4,6 GHz. Kết quả này khẳng định khe hở một mình
+    chỉ tạo băng hẹp.
+    \item \textbf{Đồ thị mặt phẳng E ở tần số thấp.} Dạng hình số 8 tại 4 GHz và xu hướng bất đối xứng khi tần số tăng giống mô tả
+    của bài báo.
+    \item \textbf{Độ lợi.} Độ lợi trung bình xấp xỉ 4 dBi so với 3,96 dBi; độ lợi cực đại 5,66 dBi so với khoảng 5,4 dBi. Chênh lệch
+    dưới 0,3 dB, tức hai kết quả tương đương.
+    \item \textbf{Ảnh hưởng của $W_2$.} Tăng $W_2$ từ 2,5 lên 4,5 mm làm phần cao của băng nối liền và cộng hưởng D sâu hơn, đúng xu
+    hướng bài báo nêu.
+\end{itemize}
+
+Những điểm khớp này cho thấy mô hình hình học, vật liệu và thiết lập HFSS ở Chương 3 đủ tin cậy để đánh giá anten đề xuất.
+
+\section{Những điểm khác biệt và nguyên nhân}
+
+Các khác biệt chủ yếu xuất phát từ những chi tiết bài báo~\cite{liu} không nêu rõ, nên phải suy ra từ hình vẽ.
+Bảng~\ref{tab:khac_biet} tóm tắt từng khác biệt, nguyên nhân có thể và cách kiểm tra.
+
+\input{figures/table_12.tex}
+
+\textbf{Cận dưới.} Sai lệch 0,19 GHz là lớn nhất trong các biên băng. Theo Chương 2, tần số cộng hưởng khe tỉ lệ nghịch với chiều dài
+khe, nên khe ngắn hơn khoảng 6\% đã đủ đẩy cận dưới lên 0,19 GHz. Kim loại dày 0 và đế FR4 có $\varepsilon_r$ cố định trên cả dải
+2--13 GHz cũng làm lệch nhẹ $\varepsilon_{\mathrm{eff}}$.
+
+\textbf{Anten II.} Đây là khác biệt lớn nhất về định tính. Bài báo dùng Anten II để chỉ ra rằng patch chữ nhật chưa vát còn phối hợp
+kém ở khoảng 4--5 GHz và 9--10 GHz, còn mô phỏng này cho một băng liên tục. Vì vậy kết luận ``cắt vát giúp nối liền các băng'' chưa
+được xác nhận; mô phỏng chỉ cho thấy cắt vát mở rộng cận trên (11,50 $\rightarrow$ 12,26 GHz).
+% TODO: bổ sung sau khi kiểm tra lại mô hình Anten II.
+
+\textbf{Quét $W_1$.} Xu hướng giống bài báo ($W_1$ lớn cho băng rộng), nhưng ở $W_1 = 1{,}5$~mm bài báo vẫn đạt 119\%, còn mô phỏng
+mất hẳn cộng hưởng thấp. Mức chênh lớn như vậy khó do sai số số học, nhiều khả năng do hình học khi $W_1$ thay đổi không giống bài báo.
+% TODO: điền nguyên nhân sau khi kiểm tra cách tham số hóa W1.
+
+\textbf{Mặt phẳng H.} Bài báo vẽ đồ thị theo dB, nơi mức lệch 5--6 dB trông nhỏ hơn nhiều so với thang tuyến tính. Cần vẽ lại cùng
+thang trước khi kết luận hai kết quả khác nhau.
+% TODO: cập nhật sau khi vẽ lại theo dB.
+
+\section{Hạn chế của mô phỏng và hướng khắc phục}
+
+Kết quả của đề tài chỉ dựa trên mô phỏng với một số giả thiết đơn giản hóa, nên cần đọc kèm các hạn chế trong Bảng~\ref{tab:han_che}.
+
+\input{figures/table_13.tex}
+
+Trong các hạn chế trên, hai việc nên làm trước vì ảnh hưởng trực tiếp đến kết luận của chương: kiểm tra lại cách tham số hóa $W_1$ và
+mô hình Anten II. Các cải tiến còn lại (vật liệu, cổng, lưới) chủ yếu dịch các tần số vài phần trăm và không thay đổi kết luận về
+băng thông cực rộng của anten.

@@ -1,0 +1,24 @@
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{|>{\centering\arraybackslash}m{4.2cm}|>{\centering\arraybackslash}m{4.8cm}|>{\centering\arraybackslash}m{4.8cm}|}
+    \hline
+    \textbf{Hạn chế} & \textbf{Ảnh hưởng có thể} & \textbf{Hướng khắc phục} \\
+    \hline
+    Không chế tạo và đo anten & Chưa kiểm chứng bằng thực nghiệm như bài báo & Chế tạo trên FR4 1 mm, đo $S_{11}$ bằng máy phân tích mạng \\
+    \hline
+    Kim loại Perfect E, dày 0 & Bỏ qua tổn hao dẫn, độ lợi có thể cao hơn thực tế; $\varepsilon_{\mathrm{eff}}$ lệch nhẹ & Dùng đồng dày 35~$\mu$m, điều kiện biên Finite Conductivity \\
+    \hline
+    FR4 với $\varepsilon_r = 4{,}6$, $\tan\delta = 0{,}027$ cố định trên 2--13 GHz & FR4 thực có $\varepsilon_r$ giảm dần theo tần số, làm lệch các cộng hưởng cao & Dùng mô hình vật liệu phụ thuộc tần số (Djordjevic--Sarkar) \\
+    \hline
+    Cổng lumped port, không mô hình đầu nối SMA & Bỏ qua phản xạ và tổn hao của đầu nối & Thêm mô hình SMA hoặc dùng wave port \\
+    \hline
+    Lưới thích nghi tại một tần số (7,5 GHz) & Độ chính xác giảm ở hai đầu băng (3 và 12 GHz) & Dùng Broadband hoặc Multi-Frequencies adaptive (ví dụ 3; 7,5; 12 GHz) \\
+    \hline
+    Một số kích thước suy ra từ hình vẽ & Vị trí patch, góc vát, cách đổi $W_1$ có thể khác bài báo & Ghi rõ giả thiết trong Chương 3; quét độ nhạy các kích thước chưa chắc chắn \\
+    \hline
+  \end{tabular}
+  \caption{Hạn chế của mô phỏng}
+  \label{tab:han_che}
+\end{table}

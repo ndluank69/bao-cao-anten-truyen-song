@@ -72,7 +72,7 @@ $S_{11}$ tăng nhanh: tại 2 GHz chỉ khoảng $-0{,}4$~dB (phản xạ gần 
 \input{figures/table_5.tex}
 
 Cộng hưởng A do khe hở tạo ra, các cộng hưởng ở dải giữa (B, C) do patch, đúng như nhận xét của bài báo~\cite{liu}. Nguồn gốc từng 
-cộng hưởng sẽ được kiểm chứng ở mục 4.4 qua dòng bề mặt.
+cộng hưởng sẽ được kiểm chứng ở mục~\ref{sec:dong_be_mat} qua dòng bề mặt.
 
 Giữa các cực tiểu, $S_{11}$ có các ``đỉnh'' tại khoảng 3,8; 6,6 và 9,3 GHz, với giá trị lần lượt khoảng $-10{,}0$; $-10{,}4$; $-10{,}3$~dB.
 Các đỉnh này chỉ thấp hơn ngưỡng $-10$~dB một chút, nghĩa là băng thông liên tục nhưng biên dự trữ nhỏ (đặc biệt tại khoảng
@@ -215,3 +215,137 @@ số cao anten lớn hơn so với bước sóng nên hướng tính tốt hơn,
 mô phỏng cho trung bình xấp xỉ 4 dBi và cực đại 5,66 dBi, tức mức độ lợi \textbf{tương đương}. Khác biệt là vị trí cực đại (khoảng
 9,7 GHz so với 8,3 GHz) và các điểm cực tiểu cục bộ không trùng nhau (Fig.~10 của bài báo chỉ có khoảng 10 điểm nên các chi tiết
 cục bộ rất thô). Cả hai đều cho độ lợi khoảng 2--5 dBi trong băng, đủ đáp ứng yêu cầu của hệ UWB di động theo nhận xét của tác giả.
+
+\section{Phân bố dòng điện bề mặt}
+\label{sec:dong_be_mat}
+
+Để xác định phần nào của anten tham gia vào từng cộng hưởng, mật độ dòng điện bề mặt $J_{surf}$ được vẽ tại bốn tần số cộng hưởng
+A--D ($\approx$ 3,3; 5,2; 8,3 và 11,4 GHz) trên lớp kim loại phía trên gồm patch và đường feed (Hình~\ref{fig:jsurf}). Thang màu
+được đặt cố định từ 50 đến 200 A/m cho cả bốn hình, vùng xanh đậm tương ứng với dòng không vượt quá 50 A/m. Mặt đất (màu xám) không
+nằm trong phạm vi các hình này.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{jsurf_3_3ghz.jpeg}
+    \caption{3,3 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{jsurf_5_2ghz.jpeg}
+    \caption{5,2 GHz}
+  \end{subfigure}
+
+  \vspace{0.3cm}
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{jsurf_8_3ghz.jpeg}
+    \caption{8,3 GHz}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{jsurf_11_4ghz.jpeg}
+    \caption{11,4 GHz}
+  \end{subfigure}
+  \caption{Phân bố mật độ dòng điện bề mặt $J_{surf}$ trên patch và đường feed tại bốn tần số cộng hưởng}
+  \label{fig:jsurf}
+\end{figure}
+
+\textbf{Tại 3,3 GHz (cộng hưởng A).} Dòng tập trung mạnh (đạt tới 200 A/m) ở hai mép của đường feed và dọc theo \textbf{mép dưới
+của patch}, tức vùng đối diện với dải đất chữ L qua khe ngang. Toàn bộ phần còn lại của patch có dòng thấp (xanh đậm). Điều này cho
+thấy ở tần số thấp nhất, patch gần như không được kích thích mạnh, và năng lượng chủ yếu tập trung ở vùng khe giữa patch và mặt đất,
+phù hợp với nhận định của bài báo rằng cộng hưởng ở tần số thấp do khe hở tạo ra.
+
+\textbf{Tại 5,2 GHz (cộng hưởng B).} Dòng trên lớp phía trên \textbf{yếu nhất} trong bốn tần số: patch hoàn toàn nằm dưới 50 A/m,
+dòng chỉ xuất hiện ở hai mép đường feed gần cổng (khoảng 70--120 A/m) và giảm dần khi tiến về phía patch. Đây là tần số có phối hợp
+trở kháng tốt nhất ($S_{11} \approx -27$~dB), nên phần lớn công suất đã được đưa vào anten. Ở tần số này không thấy điểm nóng rõ rệt
+nào trên patch trong thang 50--200 A/m.
+
+\textbf{Tại 8,3 GHz (cộng hưởng C).} Dòng mạnh trở lại: mép dưới của patch và hai mép đường feed có dòng cao (200 A/m), đồng thời
+xuất hiện dòng đáng kể dọc \textbf{mép phải của patch} (phía đối diện khe dọc), khoảng 70--100 A/m. Dòng bắt đầu lan lên cạnh bên
+của patch, cho thấy patch tham gia bức xạ ở dải giữa.
+
+\textbf{Tại 11,4 GHz (cộng hưởng D).} Dòng mạnh dọc toàn bộ chiều dài hai mép đường feed (đỏ và vàng), kèm vùng dòng cao ở mép dưới
+patch, \textbf{mép trái} và góc vát dưới trái. Dọc đường feed xuất hiện các vùng dòng mạnh yếu xen kẽ (dạng ``thắt'' và ``bụng''),
+đặc trưng của sóng đứng khi đường feed có chiều dài cỡ một phần đáng kể bước sóng dẫn. Điều này cho thấy ở tần số cao, cả patch lẫn
+đường feed cùng góp phần vào cộng hưởng.
+
+\input{figures/table_8.tex}
+
+\textbf{Nhận xét chung.} Ở cả bốn tần số, dòng tập trung chủ yếu tại \textbf{các mép} của dải kim loại (đặc điểm quen thuộc của dòng
+trên đường microstrip), và vùng bên trong patch luôn yếu. Dòng tăng dần ra các cạnh bên của patch khi tần số tăng, phù hợp với việc
+các cộng hưởng ở dải giữa và cao do patch đóng góp. Để xác nhận đầy đủ nguồn gốc của cộng hưởng A và B, cần xem thêm dòng trên mặt
+đất quanh khe chữ U. Kết quả cũng cho thấy nguồn gốc từng cộng hưởng không tách bạch tuyệt đối: khe, patch và đường feed cùng tham
+gia ở các mức độ khác nhau, giống nhận định ``hệ quả của sự kết hợp patch và khe'' của bài báo~\cite{liu}.
+
+\section{Khảo sát ảnh hưởng của các tham số}
+
+Hai tham số của khe chữ U được khảo sát bằng Optimetrics: độ rộng khe ngang $W_2$ và độ rộng khe dọc $W_1$, mỗi lần thay đổi một
+tham số và giữ nguyên các tham số còn lại.
+
+\subsection{Ảnh hưởng của \texorpdfstring{$W_2$}{W2} (khe ngang)}
+
+$W_2$ được quét với ba giá trị 2,5; 3,5 và 4,5 mm (Hình~\ref{fig:quet_w2}, Bảng~\ref{tab:quet_w2}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{quet_w2.jpeg}
+  \caption{$S_{11}$ của anten đề xuất khi $W_2$ = 2,5; 3,5 và 4,5 mm}
+  \label{fig:quet_w2}
+\end{figure}
+
+\input{figures/table_9.tex}
+
+Khi $W_2$ tăng, mức phối hợp ở dải cao cải thiện rõ: tại khoảng 9,3 GHz, $S_{11}$ giảm từ $-7{,}8$~dB xuống $-10{,}3$~dB, và cộng
+hưởng D sâu dần từ $-19$~dB lên $-25{,}5$~dB. Nhờ đó, chỉ với $W_2 = 4{,}5$~mm băng thông mới liền mạch từ 3,14 đến 12,26 GHz.
+Ngược lại, ở dải giữa (khoảng 6--7 GHz) mức phối hợp kém đi nhẹ khi $W_2$ tăng (từ khoảng $-13$~dB xuống $-10{,}4$~dB), và cực tiểu
+B dịch nhẹ từ khoảng 5,4 xuống 5,2 GHz. Cộng hưởng A ($\approx 3{,}3$~GHz) và cận dưới của băng hầu như không đổi. Xu hướng này phù
+hợp với bài báo~\cite{liu}: tăng $W_2$ cải thiện đáng kể phối hợp trở kháng, đặc biệt ở tần số cao. Một cách giải thích là $W_2$ lớn
+làm tăng khoảng cách giữa mép dưới patch và mặt đất, giảm điện dung ghép tại chỗ nối giữa đường feed và patch.
+
+\subsection{Ảnh hưởng của \texorpdfstring{$W_1$}{W1} (khe dọc)}
+
+$W_1$ được quét với ba giá trị 0,25; 1,5 và 2,75 mm (Hình~\ref{fig:quet_w1}, Bảng~\ref{tab:quet_w1}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{quet_w1.jpeg}
+  \caption{$S_{11}$ của anten đề xuất khi $W_1$ = 0,25; 1,5 và 2,75 mm}
+  \label{fig:quet_w1}
+\end{figure}
+
+\input{figures/table_10.tex}
+
+$W_1$ là tham số \textbf{quyết định băng thông} của anten. Khi khe dọc hẹp (0,25 mm), các cộng hưởng sắc nhọn và rời rạc, $S_{11}$
+phần lớn nằm trên $-10$~dB. Khi $W_1$ tăng, các cộng hưởng rộng ra, nối liền nhau và cận dưới của băng dịch xuống tần số thấp: cộng
+hưởng ở khoảng 3,3 GHz (cộng hưởng A) chỉ xuất hiện khi $W_1$ đạt 2,75 mm. Nguyên nhân là khe dọc rộng làm mảnh đất tách rời lùi xa
+khỏi patch, giảm ghép tương hỗ giữa chúng, nên hệ số phẩm chất giảm và băng thông mở rộng, đúng như giải thích của bài báo~\cite{liu}.
+
+Về độ lớn, kết quả của chúng tôi chênh khá nhiều so với bài báo: ở $W_1 = 0{,}25$ và 1,5 mm, bài báo công bố băng liên tục khoảng
+68\% (4,02--8,17 GHz) và 119\% (2,95--11,6 GHz), trong khi mô phỏng này cho các băng hẹp, đứt đoạn. Xu hướng ``$W_1$ lớn thì băng
+rộng hơn'' giống nhau, nhưng giá trị cụ thể khác.
+% TODO: điền nguyên nhân sau khi kiểm tra cách thay đổi W1 trong mô hình (ví dụ có thay đổi cùng lúc bề rộng mảnh đất tách rời hoặc dải đất bên phải hay không).
+
+\section{Tóm tắt chương}
+
+Các kết quả chính của mô phỏng HFSS được tổng hợp như sau:
+
+\begin{itemize}
+    \item \textbf{Băng thông:} anten đề xuất đạt $S_{11} \leq -10$~dB từ 3,14 đến 12,26 GHz, tương đương khoảng 118\% (bài báo:
+    122\%), gần như phủ trọn băng UWB 3,1--10,6 GHz.
+    \item \textbf{Cộng hưởng:} có bốn cộng hưởng A--D tại khoảng 3,3; 5,2; 8,3 và 11,4 GHz, tạo thành băng liên tục nhưng với biên
+    dự trữ nhỏ tại các đỉnh $S_{11}$ khoảng 3,8; 6,6 và 9,3 GHz.
+    \item \textbf{Quá trình thiết kế:} băng thông tăng từ khoảng 30\% (chỉ có khe) lên khoảng 116\% (thêm patch) và khoảng 118\% (cắt
+    vát patch), cho thấy patch là yếu tố mở rộng băng chính, còn cắt vát tinh chỉnh phối hợp ở tần số cao.
+    \item \textbf{Bức xạ:} dạng hình số 8 ở mặt phẳng E và gần đẳng hướng một phần ở mặt phẳng H tại tần số thấp, chuyển sang nhiều
+    búp khi tần số tăng.
+    \item \textbf{Độ lợi:} đỉnh trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình xấp xỉ 4 dBi (bài báo: 3,96 dBi).
+    \item \textbf{Tham số:} $W_1$ quyết định băng thông và cận dưới; $W_2$ cải thiện phối hợp ở dải cao. Giá trị chọn:
+    $W_1 = 2{,}75$~mm, $W_2 = 4{,}5$~mm.
+\end{itemize}
+
+Nhìn chung, mô phỏng tái hiện tốt các đặc tính chính của bài báo~\cite{liu} về băng thông, số cộng hưởng và độ lợi; các sai khác
+còn lại (Anten II, độ lớn khi quét $W_1$, dạng đồ thị mặt phẳng H) sẽ được đối chiếu và thảo luận tiếp ở Chương 5.
