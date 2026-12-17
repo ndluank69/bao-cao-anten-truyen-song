@@ -214,8 +214,8 @@ búp nghiêng về phía $+$y tại 7 GHz.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{peakgain.jpeg}
-  \caption[Độ lợi đỉnh theo tần số]{Độ lợi đỉnh (\textit{PeakGain}) của anten đề xuất theo tần số (2--13 GHz)}
+  \includegraphics[width=\textwidth]{peak_gain.jpeg}
+  \caption[Độ lợi đỉnh theo tần số]{Độ lợi đỉnh (\textit{PeakGain}) của anten đề xuất theo tần số (2--13 GHz); hai đường đứng đánh dấu biên băng 3,14 và 12,26 GHz}
   \label{fig:do_loi_dinh}
 \end{figure}
 
@@ -232,10 +232,10 @@ mất phối hợp} ở cổng. Đại lượng có tính cả tổn hao mất p
         \item Từ 6 GHz trở lên độ lợi tăng lên khoảng 4,6--4,8 dBi (6,5--8 GHz), có một cực tiểu cục bộ khoảng 3,2 dBi tại 8,7--8,9 GHz.
         \item Cực đại là \textbf{5,66 dBi tại khoảng 9,7 GHz}, sau đó giảm dần xuống khoảng 4 dBi ở 12 GHz.
     \end{itemize}
-    \item \textbf{Độ lợi trung bình} trong băng làm việc 3,14--12,26 GHz là \textbf{khoảng 3,88 dBi}, tính bằng trung bình cộng các giá trị
+    \item \textbf{Độ lợi trung bình} trong băng làm việc 3,14--12,26 GHz là \textbf{khoảng 3,89 dBi}, tính bằng trung bình cộng các giá trị
     dBi tại 365 điểm tần số (bước 25 MHz) trong dải này. Giá trị avg = 3,51 dBi hiện trên khung số liệu của Hình~\ref{fig:do_loi_dinh}
     là trung bình trên toàn dải 2--13 GHz, gồm cả phần ngoài băng. Các giá trị dBi được số hóa từ chính Hình~\ref{fig:do_loi_dinh};
-    để kiểm tra, trung bình trên dải 2--13 GHz tính từ dữ liệu số hóa là 3,50 dBi, lệch 0,01 dB so với giá trị 3,51 dBi của HFSS.
+    để kiểm tra, trung bình trên dải 2--13 GHz tính từ dữ liệu số hóa là 3,507 dBi, lệch chưa tới 0,01 dB so với giá trị 3,513 dBi của HFSS.
 \end{itemize}
 
 Hình~\ref{fig:gain_3d} là đồ thị bức xạ ba chiều của độ lợi tổng (\textit{GainTotal}, dB) tại 9,65 GHz, tần số có độ lợi đỉnh lớn
@@ -449,7 +449,7 @@ và ở $W_1 = 2{,}75$~mm (khoảng 3,3 GHz, cộng hưởng A), nhưng mất �
 dọc rộng ra. Cần lưu ý rằng trong mô hình, bề rộng mảnh đất tách rời $W_1 + L_1 + L_2 + X_2$ cũng đổi theo $W_1$ (mục~\ref{sec:toi_uu}),
 nên phép quét này thay đổi đồng thời hai kích thước. Vấn đề này được thảo luận ở Chương~5.
 
-\section{Tóm tắt chương}
+\section{Kết luận chương}
 
 Các kết quả chính của mô phỏng HFSS được tổng hợp như sau:
 
@@ -462,7 +462,7 @@ Các kết quả chính của mô phỏng HFSS được tổng hợp như sau:
     góc patch), cho thấy patch là yếu tố mở rộng băng chính, còn vát góc tinh chỉnh phối hợp ở tần số cao.
     \item \textbf{Bức xạ:} dạng hình số 8 ở mặt phẳng E tại tần số thấp; ở mặt phẳng H bức xạ khá đều ở nửa phía $-$x nhưng chưa vô
     hướng (chênh 5--6 dB giữa hai phía); chuyển sang nhiều búp khi tần số tăng.
-    \item \textbf{Độ lợi (\textit{PeakGain}):} trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình khoảng 3,88 dBi.
+    \item \textbf{Độ lợi (\textit{PeakGain}):} trong băng từ khoảng 1,9 đến 5,7 dBi, trung bình khoảng 3,89 dBi.
     \item \textbf{Hiệu suất:} hiệu suất tổng trong băng 0,66--0,92 (trung bình khoảng 0,83); hiệu suất bức xạ giảm từ khoảng 0,92 ở
     dải thấp xuống khoảng 0,73 ở cận trên do tổn hao điện môi FR4.
     \item \textbf{Hệ số định hướng:} trong băng 2,2--6,5 dBi (trung bình khoảng 4,5 dBi), biến thiên gần trùng với độ lợi; các biến
@@ -471,3 +471,6 @@ Các kết quả chính của mô phỏng HFSS được tổng hợp như sau:
     Giá trị dùng $W_1 = 2{,}75$~mm, $W_2 = 4{,}5$~mm là giá trị của bài báo và nằm ở biên trên vùng quét, nên chưa kết luận được đó
     là giá trị tối ưu.
 \end{itemize}
+
+Các kết quả trên mới được trình bày và giải thích trên chính mô hình của nhóm. Chương 5 sẽ đối chiếu chúng với kết quả công bố trong 
+bài báo~\cite{liu}, phân biệt phần đã dùng để hiệu chỉnh với phần kiểm chứng độc lập, và thảo luận nguyên nhân các sai khác.
